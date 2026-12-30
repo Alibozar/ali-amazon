@@ -113,7 +113,14 @@ final class ReservationService
             return ['variant_id'=>$variantId,'requested_quantity'=>$quantity,
                 'allocated_quantity'=>$quantity,'allocation_strategy'=>$strategy,'reservations'=>$created];
         } catch(Throwable $e) {
-            foreach($created as $r) { try { $this->release((string)$r['reservation_id']); } catch(Throwable $ignored) {} }
+            $failedReleases=[];
+            foreach($created as $r) {
+                try { $this->release((string)$r['reservation_id']); }
+                catch(Throwable $releaseError) { $failedReleases[]=(string)$r['reservation_id']; }
+            }
+            if($failedReleases) {
+                throw new RuntimeException('multi_warehouse_compensation_failed:'.implode(',',$failedReleases),0,$e);
+            }
             throw $e;
         }
     }
@@ -207,8 +214,12 @@ final class ReservationService
     private function releaseLocked(array $r,string $status): void
     {
         $qty=(int)$r['quantity']; $id=(int)$r['id'];
-        $this->db->prepare('UPDATE inventory_balances SET quantity_reserved=quantity_reserved-? WHERE variant_id=? AND warehouse_id=? AND quantity_reserved>=?')
-            ->execute([$qty,$r['variant_id'],$r['warehouse_id'],$qty]);
+        $q=$this->db->prepare('UPDATE inventory_balances SET quantity_reserved=quantity_reserved-? WHERE variant_id=? AND warehouse_id=? AND quantity_reserved>=?');
+        $q->execute([$qty,$r['variant_id'],$r['warehouse_id'],$qty]);
+        if ($q->rowCount()!==1) {
+            // Keep reservation status and batch allocations unchanged if the balance cannot be released.
+            throw new RuntimeException('inventory_reserved_underflow');
+        }
         $this->restoreAllocations($id);
         $this->db->prepare('UPDATE reservations SET status=?,released_at=UTC_TIMESTAMP() WHERE id=?')->execute([$status,$id]);
         $this->outbox('wms.reservation.'.$status,['reservation_id'=>(string)$id,'variant_id'=>$r['variant_id'],

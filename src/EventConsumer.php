@@ -52,7 +52,16 @@ $callback=function(AMQPMessage $msg) use($db,$service): void {
         $resultType='wms.reservation.created';
         $payload=['order_id'=>$order,'reservations'=>$reservations,'customer_id'=>$data['customer_id']??null,'amount'=>$data['amount']??null,'currency'=>$data['currency']??'UZS'];
       } catch(Throwable $lineError) {
-        foreach($reservations as $r) { try { $service->release((string)$r['reservation_id']); } catch(Throwable $ignored) {} }
+        $failedCompensations=[];
+        foreach($reservations as $r) {
+          $reservationId=(string)($r['reservation_id']??'');
+          if($reservationId==='') continue;
+          try { $service->release($reservationId); }
+          catch(Throwable $releaseError) { $failedCompensations[]=$reservationId; }
+        }
+        if($failedCompensations) {
+          throw new RuntimeException('multi_warehouse_compensation_failed:'.implode(',',$failedCompensations),0,$lineError);
+        }
         throw $lineError;
       }
     } elseif($type==='wms.reservation.commit_requested'||$type==='wms.reservation.release_requested') {
@@ -82,13 +91,17 @@ $callback=function(AMQPMessage $msg) use($db,$service): void {
     if($db->inTransaction()) $db->rollBack();
     fwrite(STDERR,'WMS command failed: '.$ex->getMessage().PHP_EOL);
     // Emit deterministic business rejection through the outbox; never publish directly.
-    if($eventId!==''&&$order!==''&&in_array($type,['wms.reservation.create_requested','wms.reservation.commit_requested'],true)) {
+    if($eventId!==''&&$order!==''&&in_array($type,['wms.reservation.create_requested','wms.reservation.commit_requested','wms.reservation.release_requested'],true)) {
       try {
         $db->beginTransaction();
         $q=$db->prepare('SELECT result_event_id FROM wms_command_results WHERE command_event_id=? FOR UPDATE'); $q->execute([$eventId]);
         if(!$q->fetchColumn()) {
-          $resultType=$type==='wms.reservation.create_requested'?'wms.reservation.rejected':'wms.reservation.commit_failed';
-          $payload=['order_id'=>$order,'reservation_id'=>$data['reservation_id']??null,'reason'=>substr($ex->getMessage(),0,180)];
+          $reason=$ex->getMessage();
+          $compensationFailed=$type==='wms.reservation.create_requested' && str_starts_with($reason,'multi_warehouse_compensation_failed:');
+          $resultType=$compensationFailed?'wms.reservation.compensation_failed':match($type){'wms.reservation.create_requested'=>'wms.reservation.rejected','wms.reservation.commit_requested'=>'wms.reservation.commit_failed',default=>'wms.reservation.release_failed'};
+          $failedIds=[];
+          if($compensationFailed) { $raw=substr($reason,strlen('multi_warehouse_compensation_failed:')); $failedIds=array_values(array_filter(explode(',',$raw))); }
+          $payload=['order_id'=>$order,'reservation_id'=>$data['reservation_id']??null,'reservation_ids'=>$failedIds,'reason'=>substr($reason,0,180)];
           $db->prepare('INSERT INTO event_outbox(event_type,payload,created_at) VALUES(?,?,UTC_TIMESTAMP(6))')->execute([$resultType,json_encode($payload,JSON_THROW_ON_ERROR)]);
           $outId=(int)$db->lastInsertId();
           $db->prepare('INSERT INTO wms_command_results(command_event_id,result_event_id,result_event_type,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))')->execute([$eventId,$outId,$resultType]);

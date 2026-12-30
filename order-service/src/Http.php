@@ -12,7 +12,10 @@ final class Http {
         try {
             if($method==='GET' && $path==='/health') { echo json_encode(['status'=>'ok','service'=>'order']); return; }
             if($method==='GET' && $path==='/v1/orders') {
-                echo json_encode($this->orders->list($_GET)); return;
+                $userId=trim((string)($_SERVER['HTTP_X_AUTHENTICATED_USER']??''));
+                $role=trim((string)($_SERVER['HTTP_X_AUTHENTICATED_ROLE']??''));
+                if($userId==='' || $role==='') { $this->fail(401,'authenticated_identity_required'); return; }
+                echo json_encode($role==='admin' ? $this->orders->list($_GET) : $this->orders->listForCustomer($userId,$_GET)); return;
             }
             if($method==='POST' && $path==='/v1/internal/orders/from-checkout') {
                 $expected=getenv('ORDER_INTERNAL_SERVICE_TOKEN')?:'';
@@ -23,14 +26,13 @@ final class Http {
                 if(!is_array($body)) { $this->fail(400,'invalid_json_body'); return; }
                 $result=$this->orders->create($body,$key); http_response_code(201); echo json_encode($result); return;
             }
-            if($method==='POST' && $path==='/v1/orders') {
-                $key=$_SERVER['HTTP_IDEMPOTENCY_KEY']??'';
-                $body=json_decode(file_get_contents('php://input'),true);
-                if(!is_array($body)) { $this->fail(400,'invalid_json_body'); return; }
-                $result=$this->orders->create($body,$key); http_response_code(201); echo json_encode($result); return;
-            }
+            // Order creation is intentionally restricted to the signed Checkout-to-Order handoff above.
+            // Do not expose a second unauthenticated order-creation path.
             if($method==='GET' && preg_match('#^/v1/orders/([A-Za-z0-9-]+)$#',$path,$m)) {
-                echo json_encode($this->orders->get($m[1])); return;
+                $userId=trim((string)($_SERVER['HTTP_X_AUTHENTICATED_USER']??''));
+                $role=trim((string)($_SERVER['HTTP_X_AUTHENTICATED_ROLE']??''));
+                if($userId==='' || $role==='') { $this->fail(401,'authenticated_identity_required'); return; }
+                echo json_encode($role==='admin' ? $this->orders->get($m[1]) : $this->orders->getForCustomer($m[1],$userId)); return;
             }
             $this->fail(404,'route_not_found');
         } catch(Throwable $e) {

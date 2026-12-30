@@ -14,3 +14,17 @@ grep -q 'INSERT INTO event_outbox' "$consumer"
 grep -q 'wms.reservation.commit_requested' "$consumer"
 grep -q 'wms.reservation.release_requested' "$consumer"
 echo "PASS WMS command deduplication, durable outbox and multi-line contract"
+
+grep -q 'wms.reservation.release_failed' "$consumer"
+grep -q 'wms.reservation.release_requested' "$consumer"
+echo "PASS WMS release failure is persisted and surfaced for Saga manual review"
+
+grep -q 'multi_warehouse_compensation_failed' "$ROOT/src/ReservationService.php"
+grep -q 'multi_warehouse_compensation_failed:' "$consumer"
+grep -q '\$failedCompensations' "$consumer"
+grep -q 'wms.reservation.compensation_failed' "$consumer"
+grep -q 'INVENTORY_COMPENSATION_FAILED' "$ROOT/saga-orchestrator/src/SagaOrchestrator.php"
+echo "PASS failed multi-warehouse compensation is surfaced for manual review"
+
+grep -q "if(\$s['status']!=='WAITING_PAYMENT') break;" "$ROOT/saga-orchestrator/src/SagaOrchestrator.php"
+echo "PASS late payment failure cannot release inventory after payment success transition"

@@ -425,6 +425,8 @@ services:
       CATALOG_DB_USER: root
       CATALOG_DB_PASSWORD: local_root_change_me
       CATALOG_INTERNAL_SERVICE_TOKEN: ${CATALOG_INTERNAL_SERVICE_TOKEN:?Set CATALOG_INTERNAL_SERVICE_TOKEN}
+      SELLER_INTERNAL_SERVICE_TOKEN: ${SELLER_INTERNAL_SERVICE_TOKEN:?Set SELLER_INTERNAL_SERVICE_TOKEN}
+      SELLER_SERVICE_URL: http://seller-api:8096
       INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
       CATALOG_RABBITMQ_HOST: rabbitmq
       CATALOG_RABBITMQ_PORT: 5672
@@ -580,6 +582,8 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
       JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+      SELLER_INTERNAL_SERVICE_TOKEN: ${SELLER_INTERNAL_SERVICE_TOKEN:?Set SELLER_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-seller-internal-auth-replay
     depends_on:
       db:
         condition: service_healthy
