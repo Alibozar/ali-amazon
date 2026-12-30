@@ -17,6 +17,6 @@ final class Http {
       if($method==='PATCH'&&preg_match('#^/v1/cart/items/(\d+)$#',$path,$m)){$b=json_decode(file_get_contents('php://input'),true,512,JSON_THROW_ON_ERROR);echo json_encode($this->repo->update($type,$id,(int)$m[1],(int)($b['quantity']??0)));return;}
       if($method==='DELETE'&&preg_match('#^/v1/cart/items/(\d+)$#',$path,$m)){echo json_encode($this->repo->remove($type,$id,(int)$m[1]));return;}
       http_response_code(404);echo json_encode(['error'=>'route_not_found']);
-    }catch(Throwable $e){http_response_code(422);echo json_encode(['error'=>'cart_request_failed','detail'=>$e->getMessage()]);}
+    }catch(Throwable $e){http_response_code(422);echo json_encode(['error'=>'cart_request_failed']);}
   }
 }
