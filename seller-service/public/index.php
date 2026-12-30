@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/SellerService.php';
+require_once __DIR__.'/../src/InternalServiceAuth.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -11,6 +12,16 @@ try {
   $body=json_decode(file_get_contents('php://input')?:'{}',true);
   if(!is_array($body)) $body=[];
   if($method==='GET' && $path==='/health'){echo json_encode(['status'=>'ok','service'=>'seller-service']);exit;}
+  if($method==='GET' && preg_match('#^/internal/v1/sellers/by-user/([0-9]+)$#',$path,$m)){
+    $raw=file_get_contents('php://input')?:'';
+    if(!SellerInternalServiceAuth::verify(getenv('SELLER_INTERNAL_SERVICE_TOKEN')?:'','catalog-service',$method,$path,$raw)){http_response_code(401);echo json_encode(['error'=>'unauthorized']);exit;}
+    echo json_encode($app->approvedSellerForUser((int)$m[1]));exit;
+  }
+  if($method==='GET' && preg_match('#^/internal/v1/sellers/by-id/([0-9]+)$#',$path,$m)){
+    $raw=file_get_contents('php://input')?:'';
+    if(!SellerInternalServiceAuth::verify(getenv('SELLER_INTERNAL_SERVICE_TOKEN')?:'','catalog-service',$method,$path,$raw)){http_response_code(401);echo json_encode(['error'=>'unauthorized']);exit;}
+    echo json_encode($app->approvedSellerById((int)$m[1]));exit;
+  }
   $claims=$app->authenticate(bearerToken());
   if($method==='POST' && $path==='/v1/sellers/applications'){http_response_code(201);echo json_encode($app->apply($claims,$body));exit;}
   if($method==='GET' && $path==='/v1/sellers/me'){echo json_encode($app->myApplication($claims));exit;}
