@@ -30,7 +30,7 @@ final class CheckoutRepository {
       $subtotal=0.0;$weight=0.0;$lines=[];
       foreach($items as $item){
         $quote=$this->http->get((getenv('PRICING_SERVICE_URL')?:'http://pricing-api:8092').'/v1/quotes?'.http_build_query(['product_id'=>$item['product_id'],'variant_id'=>$item['variant_id']??null]));
-        $unit=(float)($quote['total_amount']??-1);if($unit<0)throw new RuntimeException('invalid_price_quote');
+        $unit=(float)($quote['total_amount']??-1);if(!is_finite($unit)||$unit<0||strtoupper((string)($quote['currency']??''))!=='UZS')throw new RuntimeException('invalid_price_quote');
         $qty=(int)$item['quantity'];if($qty<1||$qty>999)throw new RuntimeException('invalid_cart_quantity');
         $variantId=(int)($item['variant_id']??0);if($variantId<1)throw new RuntimeException('catalog_variant_id_required');
         $catalogToken=getenv('CATALOG_INTERNAL_SERVICE_TOKEN')?:'';if(strlen($catalogToken)<32)throw new RuntimeException('catalog_internal_token_not_configured');
@@ -57,7 +57,7 @@ final class CheckoutRepository {
       $quoteResult=$this->http->post((getenv('SHIPPING_SERVICE_URL')?:'http://shipping-api:8104').'/v1/shipping/quotes',['region'=>$shipping['region'],'city'=>$shipping['city'],'weight_kg'=>$weight,'subtotal'=>$subtotal],['Authorization'=>$authorization]);
       $quotes=$quoteResult['quotes']??[];$selected=null;foreach($quotes as $quote)if(($quote['method_code']??'')===$method){$selected=$quote;break;}
       if(!$selected)throw new RuntimeException('selected_shipping_method_unavailable_for_address');
-      $shippingAmount=(float)$selected['fee'];$total=round($subtotal+$shippingAmount,2);
+      $shippingAmount=(float)($selected['fee']??-1);if(!is_finite($shippingAmount)||$shippingAmount<0)throw new RuntimeException('invalid_shipping_quote');$total=round($subtotal+$shippingAmount,2);
       $this->db->beginTransaction();
       $u=$this->db->prepare("UPDATE checkout_sessions SET status='AWAITING_ORDER',currency='UZS',subtotal=?,shipping_amount=?,total_amount=?,shipping_address_id=?,shipping_method=?,shipping_quote=?,shipping_address_snapshot=? WHERE id=?");
       $u->execute([$subtotal,$shippingAmount,$total,$addressId,$method,json_encode($selected,JSON_THROW_ON_ERROR),json_encode($shipping,JSON_THROW_ON_ERROR),$id]);
