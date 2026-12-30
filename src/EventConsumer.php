@@ -52,7 +52,16 @@ $callback=function(AMQPMessage $msg) use($db,$service): void {
         $resultType='wms.reservation.created';
         $payload=['order_id'=>$order,'reservations'=>$reservations,'customer_id'=>$data['customer_id']??null,'amount'=>$data['amount']??null,'currency'=>$data['currency']??'UZS'];
       } catch(Throwable $lineError) {
-        foreach($reservations as $r) { try { $service->release((string)$r['reservation_id']); } catch(Throwable $ignored) {} }
+        $failedCompensations=[];
+        foreach($reservations as $r) {
+          $reservationId=(string)($r['reservation_id']??'');
+          if($reservationId==='') continue;
+          try { $service->release($reservationId); }
+          catch(Throwable $releaseError) { $failedCompensations[]=$reservationId; }
+        }
+        if($failedCompensations) {
+          throw new RuntimeException('multi_warehouse_compensation_failed:'.implode(',',$failedCompensations),0,$lineError);
+        }
         throw $lineError;
       }
     } elseif($type==='wms.reservation.commit_requested'||$type==='wms.reservation.release_requested') {
