@@ -83,6 +83,20 @@ final class SellerService {
    $this->db->commit();return ['application_id'=>$id,'status'=>$status,'reviewed_by'=>(int)$admin['sub']];
   }catch(Throwable $e){if($this->db->inTransaction())$this->db->rollBack();throw $e;}
  }
+ public function approvedSellerForUser(int $userId):array{
+  if($userId<1)throw new DomainException('invalid_user_id');
+  $q=$this->db->prepare("SELECT id AS seller_id,user_id,status FROM seller_applications WHERE user_id=? AND status='approved' LIMIT 1");
+  $q->execute([$userId]);$seller=$q->fetch();
+  if(!$seller)throw new RuntimeException('approved_seller_not_found',404);
+  return ['seller_id'=>(string)$seller['seller_id'],'user_id'=>(string)$seller['user_id'],'status'=>'approved'];
+ }
+ public function approvedSellerById(int $sellerId):array{
+  if($sellerId<1)throw new DomainException('invalid_seller_id');
+  $q=$this->db->prepare("SELECT id AS seller_id,user_id,status FROM seller_applications WHERE id=? AND status='approved' LIMIT 1");
+  $q->execute([$sellerId]);$seller=$q->fetch();
+  if(!$seller)throw new RuntimeException('approved_seller_not_found',404);
+  return ['seller_id'=>(string)$seller['seller_id'],'user_id'=>(string)$seller['user_id'],'status'=>'approved'];
+ }
  public function directory(array $query):array{
   $q=$this->db->prepare("SELECT id,legal_name,seller_type,status,submitted_at FROM seller_applications WHERE status='approved' ORDER BY legal_name ASC LIMIT 100");$q->execute();return ['items'=>$q->fetchAll()];
  }
