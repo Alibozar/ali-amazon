@@ -14,3 +14,7 @@ grep -q 'INSERT INTO event_outbox' "$consumer"
 grep -q 'wms.reservation.commit_requested' "$consumer"
 grep -q 'wms.reservation.release_requested' "$consumer"
 echo "PASS WMS command deduplication, durable outbox and multi-line contract"
+
+grep -q 'wms.reservation.release_failed' "$consumer"
+grep -q 'wms.reservation.release_requested' "$consumer"
+echo "PASS WMS release failure is persisted and surfaced for Saga manual review"
