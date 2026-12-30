@@ -82,12 +82,12 @@ $callback=function(AMQPMessage $msg) use($db,$service): void {
     if($db->inTransaction()) $db->rollBack();
     fwrite(STDERR,'WMS command failed: '.$ex->getMessage().PHP_EOL);
     // Emit deterministic business rejection through the outbox; never publish directly.
-    if($eventId!==''&&$order!==''&&in_array($type,['wms.reservation.create_requested','wms.reservation.commit_requested'],true)) {
+    if($eventId!==''&&$order!==''&&in_array($type,['wms.reservation.create_requested','wms.reservation.commit_requested','wms.reservation.release_requested'],true)) {
       try {
         $db->beginTransaction();
         $q=$db->prepare('SELECT result_event_id FROM wms_command_results WHERE command_event_id=? FOR UPDATE'); $q->execute([$eventId]);
         if(!$q->fetchColumn()) {
-          $resultType=$type==='wms.reservation.create_requested'?'wms.reservation.rejected':'wms.reservation.commit_failed';
+          $resultType=match($type){'wms.reservation.create_requested'=>'wms.reservation.rejected','wms.reservation.commit_requested'=>'wms.reservation.commit_failed',default=>'wms.reservation.release_failed'};
           $payload=['order_id'=>$order,'reservation_id'=>$data['reservation_id']??null,'reason'=>substr($ex->getMessage(),0,180)];
           $db->prepare('INSERT INTO event_outbox(event_type,payload,created_at) VALUES(?,?,UTC_TIMESTAMP(6))')->execute([$resultType,json_encode($payload,JSON_THROW_ON_ERROR)]);
           $outId=(int)$db->lastInsertId();
