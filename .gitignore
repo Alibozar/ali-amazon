@@ -1,0 +1,3 @@
+
+# Local mTLS PKI material (never commit private keys or generated certificates)
+.local-mtls-pki/

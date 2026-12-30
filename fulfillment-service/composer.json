@@ -1,0 +1,14 @@
+{
+  "name": "alibozar/fulfillment-service",
+  "description": "ALIBOZAR fulfillment and shipment management microservice foundation",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "php-amqplib/php-amqplib": "^3.7"
+  },
+  "autoload": {
+    "psr-4": {
+      "Alibozar\\Fulfillment\\": "src/"
+    }
+  }
+}

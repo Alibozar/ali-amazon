@@ -1,0 +1,1 @@
+{"name":"alibozar/search-service","description":"ALIBOZAR Search Microservice","type":"project","require":{"php":"^8.3"},"autoload":{"psr-4":{"Alibozar\\Search\\":"src/"}}}

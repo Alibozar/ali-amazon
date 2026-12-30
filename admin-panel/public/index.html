@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ALIBOZAR — Admin</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<div id="loginView" class="login-wrap"><form id="loginForm" class="login-card"><div class="brand-mark">A</div><p class="eyebrow">ALIBOZAR CONTROL CENTER</p><h1>Admin panelga kirish</h1><p class="muted">Platformani boshqarish uchun hisobingizga kiring.</p><label>Email yoki telefon<input id="identity" autocomplete="username" required></label><label>Parol<input id="password" type="password" autocomplete="current-password" required></label><button class="primary wide">Tizimga kirish</button><p id="loginError" class="error" role="alert"></p><small>Faqat vakolatli administratorlar uchun.</small></form></div>
+<div id="appView" class="app hidden">
+<aside class="sidebar"><div class="brand"><span class="brand-mark">A</span><div><b>ALIBOZAR</b><small>ADMIN CONSOLE</small></div></div><div class="side-label">BOSHQARUV</div><nav id="nav">
+<button class="nav active" data-page="overview">▦ <span>Umumiy ko‘rinish</span></button>
+<button class="nav" data-page="orders">▤ <span>Buyurtmalar</span></button>
+<button class="nav" data-page="sellers">♙ <span>Sotuvchilar</span></button>
+<button class="nav" data-page="products">▣ <span>Mahsulotlar</span></button>
+<button class="nav" data-page="finance">＄ <span>Moliya va komissiya</span></button>
+<button class="nav" data-page="shipping">➤ <span>Yetkazib berish</span></button>
+<button class="nav" data-page="warehouse">▣ <span>Ombor boshqaruvi</span></button>
+<button class="nav" data-page="customers">♧ <span>Mijozlar</span></button>
+<button class="nav" data-page="support">✉ <span>Murojaatlar</span></button>
+<button class="nav" data-page="reviews">☆ <span>Sharhlar</span></button>
+<button class="nav" data-page="promotions">◇ <span>Aksiyalar</span></button>
+<button class="nav" data-page="analytics">▥ <span>Analitika</span></button>
+</nav><div class="side-bottom"><div class="secure">● Xavfsiz sessiya</div><button id="logout" class="logout">↪ Chiqish</button></div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">MARKETPLACE MANAGEMENT</div><h2 id="pageTitle">Umumiy ko‘rinish</h2></div><div class="user-chip"><span class="avatar">AD</span><div><b id="adminName">Administrator</b><small>Admin</small></div></div></header>
+<section id="content" class="content"><div class="loading">Ma’lumotlar yuklanmoqda…</div></section>
+<footer>ALIBOZAR · Admin Control Center <span>Ichki boshqaruv interfeysi</span></footer></main></div>
+<div id="toast" class="toast" role="status"></div><script src="/app.js"></script></body></html>

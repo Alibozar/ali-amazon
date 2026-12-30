@@ -1,0 +1,215 @@
+# Opt-in MySQL TLS overlay. Issue certificates first with scripts/issue-mysql-mtls-certs.sh.
+# Enable only after staging verification; DB client certificates are presented but DB accounts are not yet REQUIRE X509.
+services:
+  db:
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/db:/run/alibozar-db-mtls/server:ro
+      - ./monitoring/mysql/alibozar-mysql-tls.cnf:/etc/mysql/conf.d/alibozar-tls.cnf:ro
+  wms-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/wms-api:/run/alibozar-db-mtls/client:ro
+  outbox-publisher:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/wms-api:/run/alibozar-db-mtls/client:ro
+  integration-consumer:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/wms-api:/run/alibozar-db-mtls/client:ro
+  order-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/order-api:/run/alibozar-db-mtls/client:ro
+  order-outbox-publisher:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/order-api:/run/alibozar-db-mtls/client:ro
+  order-lifecycle-consumer:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/order-api:/run/alibozar-db-mtls/client:ro
+  payment-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/payment-api:/run/alibozar-db-mtls/client:ro
+  payment-outbox-publisher:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/payment-api:/run/alibozar-db-mtls/client:ro
+  payment-refund-consumer:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/payment-api:/run/alibozar-db-mtls/client:ro
+  saga-orchestrator-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/saga-orchestrator-api:/run/alibozar-db-mtls/client:ro
+  saga-event-consumer:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/saga-orchestrator-api:/run/alibozar-db-mtls/client:ro
+  saga-outbox-publisher:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/saga-orchestrator-api:/run/alibozar-db-mtls/client:ro
+  saga-recovery-worker:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/saga-orchestrator-api:/run/alibozar-db-mtls/client:ro
+  fulfillment-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/fulfillment-api:/run/alibozar-db-mtls/client:ro
+  fulfillment-outbox-publisher:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/fulfillment-api:/run/alibozar-db-mtls/client:ro
+  fulfillment-order-ready-consumer:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/fulfillment-api:/run/alibozar-db-mtls/client:ro
+  shipping-fulfillment-consumer:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/fulfillment-api:/run/alibozar-db-mtls/client:ro
+  pricing-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/pricing-api:/run/alibozar-db-mtls/client:ro
+  catalog-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/catalog-api:/run/alibozar-db-mtls/client:ro
+  catalog-outbox-publisher:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/catalog-api:/run/alibozar-db-mtls/client:ro
+  search-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/search-api:/run/alibozar-db-mtls/client:ro
+  cart-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/cart-api:/run/alibozar-db-mtls/client:ro
+  checkout-api:
+    environment:
+      DB_SSL_ENABLED: "true"
+      DB_SSL_CA: /run/alibozar-db-mtls/ca.crt
+      DB_SSL_CERT: /run/alibozar-db-mtls/client/tls.crt
+      DB_SSL_KEY: /run/alibozar-db-mtls/client/tls.key
+    volumes:
+      - ./.local-mtls-pki/ca.crt:/run/alibozar-db-mtls/ca.crt:ro
+      - ./.local-mtls-pki/checkout-api:/run/alibozar-db-mtls/client:ro

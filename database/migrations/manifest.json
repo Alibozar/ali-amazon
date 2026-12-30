@@ -1,0 +1,131 @@
+{
+  "format_version": 1,
+  "migrations": [
+    {
+      "service": "catalog",
+      "env_prefix": "CATALOG",
+      "file": "catalog-service/database/migrations/002_outbox_reliability.sql",
+      "version": "002_outbox_reliability"
+    },
+    {
+      "service": "catalog",
+      "env_prefix": "CATALOG",
+      "file": "catalog-service/database/migrations/003_variant_warehouse.sql",
+      "version": "003_variant_warehouse"
+    },
+    {
+      "service": "catalog",
+      "env_prefix": "CATALOG",
+      "file": "catalog-service/database/migrations/004_variant_multi_warehouse.sql",
+      "version": "004_variant_multi_warehouse"
+    },
+    {
+      "service": "checkout",
+      "env_prefix": "CHECKOUT",
+      "file": "checkout-service/database/migrations/004_multi_warehouse_routing.sql",
+      "version": "004_multi_warehouse_routing"
+    },
+    {
+      "service": "wms",
+      "env_prefix": "WMS",
+      "file": "database/004_reservation_outbox.sql",
+      "version": "004_reservation_outbox"
+    },
+    {
+      "service": "wms",
+      "env_prefix": "WMS",
+      "file": "database/005_phase33_command_inbox.sql",
+      "version": "005_phase33_command_inbox"
+    },
+    {
+      "service": "wms",
+      "env_prefix": "WMS",
+      "file": "database/migrations/005_command_inbox_results.sql",
+      "version": "005_command_inbox_results"
+    },
+    {
+      "service": "wms",
+      "env_prefix": "WMS",
+      "file": "database/migrations/006_multi_warehouse_allocation.sql",
+      "version": "006_multi_warehouse_allocation"
+    },
+    {
+      "service": "fulfillment",
+      "env_prefix": "FULFILLMENT",
+      "file": "fulfillment-service/database/migrations/002_outbox_reliability.sql",
+      "version": "002_outbox_reliability"
+    },
+    {
+      "service": "fulfillment",
+      "env_prefix": "FULFILLMENT",
+      "file": "fulfillment-service/database/migrations/003_order_ready_inbox.sql",
+      "version": "003_order_ready_inbox"
+    },
+    {
+      "service": "fulfillment",
+      "env_prefix": "FULFILLMENT",
+      "file": "fulfillment-service/database/migrations/004_split_shipments.sql",
+      "version": "004_split_shipments"
+    },
+    {
+      "service": "fulfillment",
+      "env_prefix": "FULFILLMENT",
+      "file": "fulfillment-service/database/migrations/005_warehouse_picking_packing.sql",
+      "version": "005_warehouse_picking_packing"
+    },
+    {
+      "service": "fulfillment",
+      "env_prefix": "FULFILLMENT",
+      "file": "fulfillment-service/database/migrations/006_warehouse_staff_dashboard.sql",
+      "version": "006_warehouse_staff_dashboard"
+    },
+    {
+      "service": "order",
+      "env_prefix": "ORDER",
+      "file": "order-service/database/migrations/002_outbox_reliability.sql",
+      "version": "002_outbox_reliability"
+    },
+    {
+      "service": "order",
+      "env_prefix": "ORDER",
+      "file": "order-service/database/migrations/004_checkout_totals.sql",
+      "version": "004_checkout_totals"
+    },
+    {
+      "service": "order",
+      "env_prefix": "ORDER",
+      "file": "order-service/database/migrations/005_multi_warehouse_routing.sql",
+      "version": "005_multi_warehouse_routing"
+    },
+    {
+      "service": "payment",
+      "env_prefix": "PAYMENT",
+      "file": "payment-service/database/migrations/002_outbox_reliability.sql",
+      "version": "002_outbox_reliability"
+    },
+    {
+      "service": "saga_orchestrator",
+      "env_prefix": "SAGA",
+      "file": "saga-orchestrator/database/migrations/002_outbox_reliability.sql",
+      "version": "002_outbox_reliability"
+    },
+    {
+      "service": "saga_orchestrator",
+      "env_prefix": "SAGA",
+      "file": "saga-orchestrator/database/migrations/003_multi_reservation_ids.sql",
+      "version": "003_multi_reservation_ids"
+    },
+    {
+      "service": "shipping",
+      "env_prefix": "SHIPPING",
+      "file": "shipping-service/database/migrations/002_fulfillment_event_inbox.sql",
+      "version": "002_fulfillment_event_inbox"
+    },
+    {
+      "service": "shipping",
+      "env_prefix": "SHIPPING",
+      "file": "shipping-service/database/migrations/003_split_shipment_jobs.sql",
+      "version": "003_split_shipment_jobs"
+    }
+  ]
+}

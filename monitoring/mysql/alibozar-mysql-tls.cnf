@@ -1,0 +1,6 @@
+[mysqld]
+require_secure_transport=ON
+ssl_ca=/run/alibozar-db-mtls/ca.crt
+ssl_cert=/run/alibozar-db-mtls/server/tls.crt
+ssl_key=/run/alibozar-db-mtls/server/tls.key
+tls_version=TLSv1.2,TLSv1.3

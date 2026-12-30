@@ -1,0 +1,6 @@
+{
+  "name": "alibozar/shipping-service",
+  "description": "ALIBOZAR shipping and logistics microservice",
+  "type": "project",
+  "require": {"php": ">=8.2", "php-amqplib/php-amqplib": "^3.7"}
+}

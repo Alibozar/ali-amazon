@@ -1,0 +1,256 @@
+services:
+  checkout-api:
+    environment:
+      ALIBOZAR_MTLS_ENABLED: "true"
+      MTLS_CA_FILE: /run/alibozar-mtls/ca.crt
+      MTLS_CLIENT_CERT: /run/alibozar-mtls/checkout-api/tls.crt
+      MTLS_CLIENT_KEY: /run/alibozar-mtls/checkout-api/tls.key
+      CATALOG_SERVICE_URL: https://catalog-mtls:8443
+      PRICING_SERVICE_URL: https://pricing-mtls:8443
+      CART_SERVICE_URL: https://cart-mtls:8443
+      CUSTOMER_SERVICE_URL: https://customer-mtls:8443
+      WMS_SERVICE_URL: https://wms-mtls:8443
+      ORDER_SERVICE_URL: https://order-mtls:8443
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/checkout-api:/run/alibozar-mtls/checkout-api:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  wms-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      wms-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/wms-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/wms-mtls:/run/alibozar-mtls/wms-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  order-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      order-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/order-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/order-mtls:/run/alibozar-mtls/order-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  payment-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      payment-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/payment-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/payment-mtls:/run/alibozar-mtls/payment-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  saga-orchestrator-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      saga-orchestrator-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/saga-orchestrator-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/saga-orchestrator-mtls:/run/alibozar-mtls/saga-orchestrator-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  fulfillment-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      fulfillment-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/fulfillment-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/fulfillment-mtls:/run/alibozar-mtls/fulfillment-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  pricing-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      pricing-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/pricing-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/pricing-mtls:/run/alibozar-mtls/pricing-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  catalog-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      catalog-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/catalog-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/catalog-mtls:/run/alibozar-mtls/catalog-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  search-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      search-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/search-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/search-mtls:/run/alibozar-mtls/search-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  cart-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      cart-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/cart-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/cart-mtls:/run/alibozar-mtls/cart-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  checkout-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      checkout-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/checkout-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/checkout-mtls:/run/alibozar-mtls/checkout-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  identity-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      identity-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/identity-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/identity-mtls:/run/alibozar-mtls/identity-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  seller-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      seller-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/seller-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/seller-mtls:/run/alibozar-mtls/seller-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  media-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      media-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/media-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/media-mtls:/run/alibozar-mtls/media-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  notification-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      notification-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/notification-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/notification-mtls:/run/alibozar-mtls/notification-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  customer-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      customer-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/customer-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/customer-mtls:/run/alibozar-mtls/customer-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  seller-finance-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      seller-finance-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/seller-finance-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/seller-finance-mtls:/run/alibozar-mtls/seller-finance-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  review-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      review-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/review-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/review-mtls:/run/alibozar-mtls/review-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  promotion-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      promotion-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/promotion-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/promotion-mtls:/run/alibozar-mtls/promotion-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  returns-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      returns-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/returns-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/returns-mtls:/run/alibozar-mtls/returns-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped
+  analytics-mtls:
+    image: nginx:1.27-alpine
+    depends_on:
+      analytics-api:
+        condition: service_started
+    expose:
+    - '8443'
+    volumes:
+    - ./mtls-frontends/conf.d/analytics-mtls.conf:/etc/nginx/conf.d/default.conf:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/analytics-mtls:/run/alibozar-mtls/analytics-mtls:ro
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    restart: unless-stopped

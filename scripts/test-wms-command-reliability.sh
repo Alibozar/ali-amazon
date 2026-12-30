@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+consumer="$ROOT/src/EventConsumer.php"
+migration="$ROOT/database/migrations/005_command_inbox_results.sql"
+publisher="$ROOT/src/OutboxPublisher.php"
+test -s "$consumer" && test -s "$migration" && test -s "$publisher"
+grep -q 'wms_command_results' "$consumer"
+grep -q 'command_event_id' "$migration"
+grep -q 'event_outbox' "$migration"
+grep -q 'reservation_ids' "$consumer"
+grep -q 'INSERT INTO event_outbox' "$consumer"
+! grep -q 'basic_publish' "$consumer"
+grep -q 'wms.reservation.commit_requested' "$consumer"
+grep -q 'wms.reservation.release_requested' "$consumer"
+echo "PASS WMS command deduplication, durable outbox and multi-line contract"

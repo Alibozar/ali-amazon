@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+order="$ROOT/order-service/src/OrderService.php"
+consumer="$ROOT/order-service/src/EventConsumer.php"
+saga="$ROOT/saga-orchestrator/src/SagaOrchestrator.php"
+migration="$ROOT/saga-orchestrator/database/migrations/003_multi_reservation_ids.sql"
+compose="$ROOT/docker-compose.yml"
+grep -q "'amount'=>number_format(\$total" "$order"
+grep -q "order.ready_for_fulfillment" "$consumer"
+grep -q "order.payment.refunded" "$consumer"
+grep -q "order_inbox" "$consumer"
+grep -q "reservation_ids" "$saga"
+grep -q "payment.intent.create_requested" "$saga"
+grep -q "order-lifecycle-consumer" "$compose"
+grep -q "reservation_ids JSON" "$migration"
+echo "PASS Order lifecycle consumer, payment amount propagation and multi-reservation Saga contract"

@@ -1,0 +1,14 @@
+{
+  "name": "alibozar/wms-service",
+  "description": "ALIBOZAR WMS service RabbitMQ integration",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "php-amqplib/php-amqplib": "^3.7"
+  },
+  "autoload": {
+    "psr-4": {
+      "Alibozar\\\\Wms\\\\": "src/"
+    }
+  }
+}

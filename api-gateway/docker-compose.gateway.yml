@@ -1,0 +1,73 @@
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+    - 8000:8000
+    - ${MTLS_HOST_PORT:-8443}:8443
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+      DISABLE_HTTP_LISTENER: ${DISABLE_HTTP_LISTENER:-false}
+      MTLS_LISTEN_ADDR: ${MTLS_LISTEN_ADDR:-}
+      MTLS_CERT_FILE: ${MTLS_CERT_FILE:-/run/alibozar-mtls/api-gateway/tls.crt}
+      MTLS_KEY_FILE: ${MTLS_KEY_FILE:-/run/alibozar-mtls/api-gateway/tls.key}
+      MTLS_CLIENT_CA_FILE: ${MTLS_CLIENT_CA_FILE:-/run/alibozar-mtls/ca.crt}
+      UPSTREAM_MTLS_ENABLED: ${UPSTREAM_MTLS_ENABLED:-false}
+      UPSTREAM_MTLS_CERT_FILE: ${UPSTREAM_MTLS_CERT_FILE:-/run/alibozar-mtls/api-gateway/tls.crt}
+      UPSTREAM_MTLS_KEY_FILE: ${UPSTREAM_MTLS_KEY_FILE:-/run/alibozar-mtls/api-gateway/tls.key}
+      UPSTREAM_MTLS_CA_FILE: ${UPSTREAM_MTLS_CA_FILE:-/run/alibozar-mtls/ca.crt}
+    volumes:
+    - ${MTLS_PKI_DIR:-./.local-mtls-pki}:/run/alibozar-mtls:ro
+    depends_on:
+    - analytics-api
+    - analytics-mtls
+    - cart-api
+    - cart-mtls
+    - catalog-api
+    - catalog-mtls
+    - checkout-api
+    - checkout-mtls
+    - customer-api
+    - customer-mtls
+    - fulfillment-api
+    - fulfillment-mtls
+    - identity-api
+    - identity-mtls
+    - media-api
+    - media-mtls
+    - notification-api
+    - notification-mtls
+    - order-api
+    - order-mtls
+    - payment-api
+    - payment-mtls
+    - pricing-api
+    - pricing-mtls
+    - promotion-api
+    - promotion-mtls
+    - returns-api
+    - returns-mtls
+    - review-api
+    - review-mtls
+    - saga-orchestrator-api
+    - saga-orchestrator-mtls
+    - search-api
+    - search-mtls
+    - seller-api
+    - seller-finance-api
+    - seller-finance-mtls
+    - seller-mtls
+    - wms-api
+    - wms-mtls
+    restart: unless-stopped
+  admin-panel:
+    build:
+      context: ./admin-panel
+    ports:
+    - 8081:80
+    depends_on:
+    - api-gateway
+    restart: unless-stopped

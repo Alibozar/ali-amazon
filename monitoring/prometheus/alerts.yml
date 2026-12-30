@@ -1,0 +1,27 @@
+groups:
+  - name: alibozar-platform
+    rules:
+      - alert: AlibozarGatewayDown
+        expr: up{job="alibozar-api-gateway"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "ALIBOZAR API Gateway is unreachable"
+      - alert: AlibozarGatewayHigh5xx
+        expr: sum(rate(alibozar_gateway_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(alibozar_gateway_requests_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "ALIBOZAR Gateway 5xx ratio exceeds 5%"
+      - alert: AlibozarMySQLExporterDown
+        expr: up{job="mysql-exporter"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "MySQL metrics exporter is unreachable"
+      - alert: AlibozarRabbitMQExporterDown
+        expr: up{job="rabbitmq-exporter"} == 0
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "RabbitMQ metrics exporter is unreachable"

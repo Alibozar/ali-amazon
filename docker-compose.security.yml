@@ -1,0 +1,114 @@
+# Phase 53 hardened network overlay.
+# Requires Docker Compose v2.24+ for !reset semantics.
+# Apply with base + gateway + this overlay; only gateway/admin remain host-published.
+services:
+  api-gateway:
+    networks: [edge, service_mesh]
+  admin-panel:
+    networks: [edge]
+
+  wms-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  order-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  payment-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  saga-orchestrator-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  fulfillment-api:
+    networks: [service_mesh, data_plane]
+  pricing-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  catalog-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  search-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  cart-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  checkout-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  identity-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  seller-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  media-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  notification-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  customer-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  seller-finance-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  review-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  promotion-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  returns-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+  analytics-api:
+    ports: !reset []
+    networks: [service_mesh, data_plane]
+
+  outbox-publisher:
+    networks: [service_mesh, data_plane]
+  integration-consumer:
+    networks: [service_mesh, data_plane]
+  order-outbox-publisher:
+    networks: [service_mesh, data_plane]
+  order-lifecycle-consumer:
+    networks: [service_mesh, data_plane]
+  payment-outbox-publisher:
+    networks: [service_mesh, data_plane]
+  payment-refund-consumer:
+    networks: [service_mesh, data_plane]
+  saga-event-consumer:
+    networks: [service_mesh, data_plane]
+  saga-outbox-publisher:
+    networks: [service_mesh, data_plane]
+  fulfillment-outbox-publisher:
+    networks: [service_mesh, data_plane]
+  fulfillment-order-ready-consumer:
+    networks: [service_mesh, data_plane]
+  shipping-fulfillment-consumer:
+    networks: [service_mesh, data_plane]
+  catalog-outbox-publisher:
+    networks: [service_mesh, data_plane]
+  notification-worker:
+    networks: [service_mesh, data_plane]
+  saga-recovery-worker:
+    networks: [service_mesh, data_plane]
+
+  db:
+    networks: [data_plane]
+  rabbitmq:
+    networks: [data_plane]
+  opensearch:
+    networks: [data_plane]
+
+networks:
+  edge:
+    driver: bridge
+  service_mesh:
+    driver: bridge
+    internal: true
+  data_plane:
+    driver: bridge
+    internal: true
