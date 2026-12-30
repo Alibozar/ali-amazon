@@ -104,5 +104,5 @@ final class CheckoutRepository {
     $q=$this->db->prepare('SELECT * FROM checkout_sessions WHERE id=?');$q->execute([$id]);$s=$q->fetch();if(!$s)throw new RuntimeException('checkout_not_found');
     $l=$this->db->prepare('SELECT product_id,variant_id,seller_id,quantity,unit_amount,line_total,price_version,warehouse_id,warehouse_candidates,allocation_mode,product_name,sku FROM checkout_lines WHERE checkout_id=?');$l->execute([$id]);$s['lines']=$l->fetchAll();foreach($s['lines'] as &$line){$line['warehouse_candidates']=$line['warehouse_candidates']?json_decode($line['warehouse_candidates'],true):[];}unset($line);return $s;
   }
-  private static function uuid(): string {$d=random_bytes(16);$d[6]=chr((ord($d[6])&15)|64);$d[8]=chr((ord($d[8])&63)|128);$h=bin2hex($d);return substr($h,0,8).'-'.substr($h,8,4).'-'.substr($h,12,4).'-'.substr($h,16,4).'-'.substr($h,20);}
+  public function getForBuyer(string $id,string $buyerId): array {\n    $checkout=$this->get($id);\n    if(!hash_equals((string)$checkout['buyer_id'],$buyerId))throw new RuntimeException('checkout_not_found');\n    return $checkout;\n  }\n  private static function uuid(): string {$d=random_bytes(16);$d[6]=chr((ord($d[6])&15)|64);$d[8]=chr((ord($d[8])&63)|128);$h=bin2hex($d);return substr($h,0,8).'-'.substr($h,8,4).'-'.substr($h,12,4).'-'.substr($h,16,4).'-'.substr($h,20);}
 }
