@@ -1,0 +1,1 @@
+# ALIBOZAR — Phase 18: Seller Finance & Commission Service\n\nCommission policies, sale ledger, seller balances, payout requests and admin settlement have been added. See `seller-finance-service/README.md`. No remote deployment performed.\n

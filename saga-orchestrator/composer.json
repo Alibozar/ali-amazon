@@ -1,0 +1,14 @@
+{
+  "name": "alibozar/saga-orchestrator",
+  "description": "ALIBOZAR order-inventory-payment Saga orchestrator foundation",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "php-amqplib/php-amqplib": "^3.7"
+  },
+  "autoload": {
+    "psr-4": {
+      "Alibozar\\Saga\\": "src/"
+    }
+  }
+}

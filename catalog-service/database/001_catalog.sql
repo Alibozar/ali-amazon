@@ -1,0 +1,97 @@
+CREATE DATABASE IF NOT EXISTS alibozar_catalog CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE alibozar_catalog;
+
+CREATE TABLE catalog_categories (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ parent_id BIGINT UNSIGNED NULL,
+ name VARCHAR(160) NOT NULL,
+ slug VARCHAR(180) NOT NULL UNIQUE,
+ is_active BOOLEAN NOT NULL DEFAULT TRUE,
+ sort_order INT NOT NULL DEFAULT 0,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT fk_category_parent FOREIGN KEY(parent_id) REFERENCES catalog_categories(id) ON DELETE RESTRICT,
+ INDEX idx_category_parent_active(parent_id,is_active,sort_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE catalog_brands (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(160) NOT NULL,
+ slug VARCHAR(180) NOT NULL UNIQUE,
+ is_active BOOLEAN NOT NULL DEFAULT TRUE,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE catalog_products (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ public_id CHAR(36) NOT NULL UNIQUE,
+ seller_id CHAR(36) NOT NULL,
+ category_id BIGINT UNSIGNED NOT NULL,
+ brand_id BIGINT UNSIGNED NULL,
+ title VARCHAR(240) NOT NULL,
+ slug VARCHAR(260) NOT NULL,
+ description MEDIUMTEXT NULL,
+ attributes JSON NULL,
+ status ENUM('DRAFT','PENDING_REVIEW','ACTIVE','REJECTED','ARCHIVED') NOT NULL DEFAULT 'DRAFT',
+ idempotency_key VARCHAR(128) NULL,
+ request_hash CHAR(64) NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_seller_slug(seller_id,slug),
+ UNIQUE KEY uq_seller_idempotency(seller_id,idempotency_key),
+ INDEX idx_catalog_listing(status,category_id,created_at),
+ INDEX idx_catalog_seller(seller_id,status),
+ CONSTRAINT fk_product_category FOREIGN KEY(category_id) REFERENCES catalog_categories(id) ON DELETE RESTRICT,
+ CONSTRAINT fk_product_brand FOREIGN KEY(brand_id) REFERENCES catalog_brands(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE catalog_variants (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ product_id BIGINT UNSIGNED NOT NULL,
+ sku VARCHAR(100) NOT NULL UNIQUE,
+ barcode VARCHAR(100) NULL UNIQUE,
+ attributes JSON NULL,
+ weight_grams INT UNSIGNED NULL,
+ length_mm INT UNSIGNED NULL,
+ width_mm INT UNSIGNED NULL,
+ height_mm INT UNSIGNED NULL,
+ is_active BOOLEAN NOT NULL DEFAULT TRUE,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT fk_variant_product FOREIGN KEY(product_id) REFERENCES catalog_products(id) ON DELETE CASCADE,
+ INDEX idx_variant_product(product_id,is_active)
+) ENGINE=InnoDB;
+
+CREATE TABLE catalog_images (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ product_id BIGINT UNSIGNED NOT NULL,
+ variant_id BIGINT UNSIGNED NULL,
+ storage_key VARCHAR(512) NOT NULL,
+ alt_text VARCHAR(240) NULL,
+ sort_order INT NOT NULL DEFAULT 0,
+ is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_image_product FOREIGN KEY(product_id) REFERENCES catalog_products(id) ON DELETE CASCADE,
+ CONSTRAINT fk_image_variant FOREIGN KEY(variant_id) REFERENCES catalog_variants(id) ON DELETE SET NULL,
+ INDEX idx_image_product(product_id,sort_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE catalog_outbox (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ event_id CHAR(36) NOT NULL UNIQUE,
+ aggregate_type VARCHAR(80) NOT NULL,
+ aggregate_id VARCHAR(80) NOT NULL,
+ event_type VARCHAR(120) NOT NULL,
+ payload JSON NOT NULL,
+ occurred_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ published_at TIMESTAMP(6) NULL,
+ attempts INT UNSIGNED NOT NULL DEFAULT 0,
+ INDEX idx_catalog_outbox_pending(published_at,occurred_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE catalog_inbox (
+ event_id CHAR(36) PRIMARY KEY,
+ event_type VARCHAR(120) NOT NULL,
+ received_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)
+) ENGINE=InnoDB;

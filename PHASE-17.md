@@ -1,0 +1,1 @@
+# ALIBOZAR — Phase 17: Seller Management Service\n\nSeller onboarding, document metadata, admin review, seller directory, and Identity role integration have been added. See `seller-service/README.md`. No remote deployment performed.\n

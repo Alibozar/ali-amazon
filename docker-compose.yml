@@ -1,0 +1,772 @@
+services:
+  wms-api:
+    build: .
+    environment:
+      WMS_DB_HOST: db
+      WMS_DB_PORT: 3306
+      WMS_DB_NAME: alibozar_wms
+      WMS_DB_USER: wms
+      WMS_DB_PASSWORD: local_only_change_me
+      WMS_INTERNAL_SERVICE_TOKEN: ${WMS_INTERNAL_SERVICE_TOKEN:?Set WMS_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
+      WMS_RESERVATION_TTL_MINUTES: 15
+      WMS_RABBITMQ_HOST: rabbitmq
+      WMS_RABBITMQ_PORT: 5672
+      WMS_RABBITMQ_USER: wms
+      WMS_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    expose:
+    - '8085'
+  outbox-publisher:
+    build: .
+    command:
+    - sh
+    - -lc
+    - while true; do php src/PublishOutbox.php 100 || true; sleep 2; done
+    environment:
+      WMS_DB_HOST: db
+      WMS_DB_PORT: 3306
+      WMS_DB_NAME: alibozar_wms
+      WMS_DB_USER: wms
+      WMS_DB_PASSWORD: local_only_change_me
+      WMS_RABBITMQ_HOST: rabbitmq
+      WMS_RABBITMQ_PORT: 5672
+      WMS_RABBITMQ_USER: wms
+      WMS_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  integration-consumer:
+    build: .
+    command:
+    - php
+    - src/EventConsumer.php
+    environment:
+      WMS_DB_HOST: db
+      WMS_DB_PORT: 3306
+      WMS_DB_NAME: alibozar_wms
+      WMS_DB_USER: wms
+      WMS_DB_PASSWORD: local_only_change_me
+      WMS_RESERVATION_TTL_MINUTES: 15
+      WMS_RABBITMQ_HOST: rabbitmq
+      WMS_RABBITMQ_PORT: 5672
+      WMS_RABBITMQ_USER: wms
+      WMS_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  order-api:
+    build: ./order-service
+    environment:
+      ORDER_DB_HOST: db
+      ORDER_DB_PORT: 3306
+      ORDER_DB_NAME: alibozar_order
+      ORDER_DB_USER: root
+      ORDER_DB_PASSWORD: local_root_change_me
+      ORDER_INTERNAL_SERVICE_TOKEN: ${ORDER_INTERNAL_SERVICE_TOKEN:?Set ORDER_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
+      ORDER_RABBITMQ_HOST: rabbitmq
+      ORDER_RABBITMQ_PORT: 5672
+      ORDER_RABBITMQ_USER: wms
+      ORDER_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8086'
+  order-outbox-publisher:
+    build: ./order-service
+    command:
+    - sh
+    - -lc
+    - while true; do php src/PublishOutbox.php 100 || true; sleep 2; done
+    environment:
+      ORDER_DB_HOST: db
+      ORDER_DB_PORT: 3306
+      ORDER_DB_NAME: alibozar_order
+      ORDER_DB_USER: root
+      ORDER_DB_PASSWORD: local_root_change_me
+      ORDER_RABBITMQ_HOST: rabbitmq
+      ORDER_RABBITMQ_PORT: 5672
+      ORDER_RABBITMQ_USER: wms
+      ORDER_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  order-lifecycle-consumer:
+    build: ./order-service
+    command:
+    - php
+    - src/EventConsumer.php
+    environment:
+      ORDER_DB_HOST: db
+      ORDER_DB_PORT: 3306
+      ORDER_DB_NAME: alibozar_order
+      ORDER_DB_USER: root
+      ORDER_DB_PASSWORD: local_root_change_me
+      ORDER_RABBITMQ_HOST: rabbitmq
+      ORDER_RABBITMQ_PORT: 5672
+      ORDER_RABBITMQ_USER: wms
+      ORDER_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  payment-api:
+    build: ./payment-service
+    environment:
+      PAYMENT_DB_HOST: db
+      PAYMENT_DB_PORT: 3306
+      PAYMENT_DB_NAME: alibozar_payment
+      PAYMENT_DB_USER: root
+      PAYMENT_DB_PASSWORD: local_root_change_me
+      PAYMENT_RABBITMQ_HOST: rabbitmq
+      PAYMENT_RABBITMQ_PORT: 5672
+      PAYMENT_RABBITMQ_USER: wms
+      PAYMENT_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8087'
+  payment-outbox-publisher:
+    build: ./payment-service
+    command:
+    - sh
+    - -lc
+    - while true; do php src/PublishOutbox.php 100 || true; sleep 2; done
+    environment:
+      PAYMENT_DB_HOST: db
+      PAYMENT_DB_PORT: 3306
+      PAYMENT_DB_NAME: alibozar_payment
+      PAYMENT_DB_USER: root
+      PAYMENT_DB_PASSWORD: local_root_change_me
+      PAYMENT_RABBITMQ_HOST: rabbitmq
+      PAYMENT_RABBITMQ_PORT: 5672
+      PAYMENT_RABBITMQ_USER: wms
+      PAYMENT_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  payment-refund-consumer:
+    build: ./payment-service
+    command:
+    - php
+    - src/RefundCommandConsumer.php
+    environment:
+      PAYMENT_DB_HOST: db
+      PAYMENT_DB_PORT: 3306
+      PAYMENT_DB_NAME: alibozar_payment
+      PAYMENT_DB_USER: root
+      PAYMENT_DB_PASSWORD: local_root_change_me
+      PAYMENT_RABBITMQ_HOST: rabbitmq
+      PAYMENT_RABBITMQ_PORT: 5672
+      PAYMENT_RABBITMQ_USER: wms
+      PAYMENT_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  saga-orchestrator-api:
+    build: ./saga-orchestrator
+    environment:
+      SAGA_DB_HOST: db
+      SAGA_DB_PORT: 3306
+      SAGA_DB_NAME: alibozar_saga
+      SAGA_DB_USER: root
+      SAGA_DB_PASSWORD: local_root_change_me
+      SAGA_RABBITMQ_HOST: rabbitmq
+      SAGA_RABBITMQ_PORT: 5672
+      SAGA_RABBITMQ_USER: wms
+      SAGA_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8088'
+  saga-event-consumer:
+    build: ./saga-orchestrator
+    command:
+    - php
+    - src/EventConsumer.php
+    environment:
+      SAGA_DB_HOST: db
+      SAGA_DB_PORT: 3306
+      SAGA_DB_NAME: alibozar_saga
+      SAGA_DB_USER: root
+      SAGA_DB_PASSWORD: local_root_change_me
+      SAGA_RABBITMQ_HOST: rabbitmq
+      SAGA_RABBITMQ_PORT: 5672
+      SAGA_RABBITMQ_USER: wms
+      SAGA_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  saga-outbox-publisher:
+    build: ./saga-orchestrator
+    command:
+    - sh
+    - -lc
+    - while true; do php src/PublishOutbox.php 100 || true; sleep 2; done
+    environment:
+      SAGA_DB_HOST: db
+      SAGA_DB_PORT: 3306
+      SAGA_DB_NAME: alibozar_saga
+      SAGA_DB_USER: root
+      SAGA_DB_PASSWORD: local_root_change_me
+      SAGA_RABBITMQ_HOST: rabbitmq
+      SAGA_RABBITMQ_PORT: 5672
+      SAGA_RABBITMQ_USER: wms
+      SAGA_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  fulfillment-api:
+    build: ./fulfillment-service
+    expose:
+    - '8089'
+    environment:
+      FULFILLMENT_DB_HOST: db
+      FULFILLMENT_DB_PORT: 3306
+      FULFILLMENT_DB_NAME: alibozar_fulfillment
+      FULFILLMENT_DB_USER: root
+      FULFILLMENT_DB_PASSWORD: local_root_change_me
+      FULFILLMENT_RABBITMQ_HOST: rabbitmq
+      FULFILLMENT_RABBITMQ_PORT: 5672
+      FULFILLMENT_RABBITMQ_USER: wms
+      FULFILLMENT_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  fulfillment-outbox-publisher:
+    build: ./fulfillment-service
+    command:
+    - sh
+    - -lc
+    - while true; do php src/PublishOutbox.php 100 || true; sleep 2; done
+    environment:
+      FULFILLMENT_DB_HOST: db
+      FULFILLMENT_DB_PORT: 3306
+      FULFILLMENT_DB_NAME: alibozar_fulfillment
+      FULFILLMENT_DB_USER: root
+      FULFILLMENT_DB_PASSWORD: local_root_change_me
+      FULFILLMENT_RABBITMQ_HOST: rabbitmq
+      FULFILLMENT_RABBITMQ_PORT: 5672
+      FULFILLMENT_RABBITMQ_USER: wms
+      FULFILLMENT_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  fulfillment-order-ready-consumer:
+    build: ./fulfillment-service
+    command:
+    - php
+    - src/OrderReadyConsumer.php
+    environment:
+      FULFILLMENT_DB_HOST: db
+      FULFILLMENT_DB_PORT: 3306
+      FULFILLMENT_DB_NAME: alibozar_fulfillment
+      FULFILLMENT_DB_USER: root
+      FULFILLMENT_DB_PASSWORD: local_root_change_me
+      FULFILLMENT_RABBITMQ_HOST: rabbitmq
+      FULFILLMENT_RABBITMQ_PORT: 5672
+      FULFILLMENT_RABBITMQ_USER: wms
+      FULFILLMENT_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  shipping-fulfillment-consumer:
+    build: ./shipping-service
+    command:
+    - php
+    - src/FulfillmentEventConsumer.php
+    environment:
+      SHIPPING_DB_HOST: db
+      SHIPPING_DB_PORT: 3306
+      SHIPPING_DB_NAME: alibozar_shipping
+      SHIPPING_DB_USER: root
+      SHIPPING_DB_PASSWORD: local_root_change_me
+      SHIPPING_RABBITMQ_HOST: rabbitmq
+      SHIPPING_RABBITMQ_PORT: 5672
+      SHIPPING_RABBITMQ_USER: wms
+      SHIPPING_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  pricing-api:
+    build: ./pricing-service
+    environment:
+      PRICING_DB_HOST: db
+      PRICING_DB_PORT: 3306
+      PRICING_DB_NAME: alibozar_pricing
+      PRICING_DB_USER: root
+      PRICING_DB_PASSWORD: local_root_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8092'
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: wms
+      RABBITMQ_DEFAULT_PASS: local_wms_change_me
+    ports:
+    - 5672:5672
+    - 15672:15672
+    volumes:
+    - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: alibozar_wms
+      MYSQL_USER: wms
+      MYSQL_PASSWORD: local_only_change_me
+      MYSQL_ROOT_PASSWORD: local_root_change_me
+    ports:
+    - 3307:3306
+    volumes:
+    - wms_db:/var/lib/mysql
+    - ./search-service/database/001_search.sql:/docker-entrypoint-initdb.d/20-search.sql:ro
+    - ./pricing-service/database/001_pricing.sql:/docker-entrypoint-initdb.d/30-pricing.sql:ro
+    - ./identity-service/database/001_identity.sql:/docker-entrypoint-initdb.d/40-identity.sql:ro
+    - ./seller-service/database/001_seller.sql:/docker-entrypoint-initdb.d/70-seller.sql:ro
+    - ./seller-finance-service/database.sql:/docker-entrypoint-initdb.d/80-finance.sql:ro
+    - ./customer-service/database/001_customer.sql:/docker-entrypoint-initdb.d/90-customer.sql:ro
+    - ./notification-service/database/001_notification.sql:/docker-entrypoint-initdb.d/100-notification.sql:ro
+    - ./media-service/database/001_media.sql:/docker-entrypoint-initdb.d/110-media.sql:ro
+    - ./review-service/database/001_review.sql:/docker-entrypoint-initdb.d/120-review.sql:ro
+    - ./promotion-service/database/001_promotion.sql:/docker-entrypoint-initdb.d/130-promotion.sql:ro
+    - ./returns-service/database/001_returns.sql:/docker-entrypoint-initdb.d/140-returns.sql:ro
+    - ./shipping-service/database/001_shipping.sql:/docker-entrypoint-initdb.d/150-shipping.sql:ro
+    - ./fulfillment-service/database/000_create_database.sql:/docker-entrypoint-initdb.d/151-fulfillment-db.sql:ro
+    - ./fulfillment-service/database/001_fulfillment.sql:/docker-entrypoint-initdb.d/152-fulfillment.sql:ro
+    - ./analytics-service/database/001_analytics.sql:/docker-entrypoint-initdb.d/160-analytics.sql:ro
+    - ./cart-service/database/001_cart.sql:/docker-entrypoint-initdb.d/50-cart.sql:ro
+    - ./checkout-service/database/001_checkout.sql:/docker-entrypoint-initdb.d/60-checkout.sql:ro
+    - ./checkout-service/database/002_shipping_quote_snapshot.sql:/docker-entrypoint-initdb.d/61-checkout-shipping-quote.sql:ro
+    - ./checkout-service/database/003_order_handoff.sql:/docker-entrypoint-initdb.d/62-checkout-order-handoff.sql:ro
+    - ./catalog-service/database/001_catalog.sql:/docker-entrypoint-initdb.d/70-catalog.sql:ro
+    - ./catalog-service/database/migrations/003_variant_warehouse.sql:/docker-entrypoint-initdb.d/71-catalog-variant-warehouse.sql:ro
+    - ./catalog-service/database/migrations/004_variant_multi_warehouse.sql:/docker-entrypoint-initdb.d/72-catalog-multi-warehouse.sql:ro
+    - ./checkout-service/database/migrations/005_multi_warehouse_routing.sql:/docker-entrypoint-initdb.d/63-checkout-multi-warehouse.sql:ro
+    healthcheck:
+      test:
+      - CMD
+      - mysqladmin
+      - ping
+      - -h
+      - localhost
+      - -p$$MYSQL_ROOT_PASSWORD
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  catalog-api:
+    build: ./catalog-service
+    environment:
+      CATALOG_DB_HOST: db
+      CATALOG_DB_PORT: 3306
+      CATALOG_DB_NAME: alibozar_catalog
+      CATALOG_DB_USER: root
+      CATALOG_DB_PASSWORD: local_root_change_me
+      CATALOG_INTERNAL_SERVICE_TOKEN: ${CATALOG_INTERNAL_SERVICE_TOKEN:?Set CATALOG_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
+      CATALOG_RABBITMQ_HOST: rabbitmq
+      CATALOG_RABBITMQ_PORT: 5672
+      CATALOG_RABBITMQ_USER: wms
+      CATALOG_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8090'
+  catalog-outbox-publisher:
+    build: ./catalog-service
+    command:
+    - sh
+    - -lc
+    - while true; do php src/PublishOutbox.php 100 || true; sleep 2; done
+    environment:
+      CATALOG_DB_HOST: db
+      CATALOG_DB_PORT: 3306
+      CATALOG_DB_NAME: alibozar_catalog
+      CATALOG_DB_USER: root
+      CATALOG_DB_PASSWORD: local_root_change_me
+      CATALOG_INTERNAL_SERVICE_TOKEN: ${CATALOG_INTERNAL_SERVICE_TOKEN:?Set CATALOG_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
+      CATALOG_RABBITMQ_HOST: rabbitmq
+      CATALOG_RABBITMQ_PORT: 5672
+      CATALOG_RABBITMQ_USER: wms
+      CATALOG_RABBITMQ_PASSWORD: local_wms_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  search-api:
+    build: ./search-service
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+      OPENSEARCH_INDEX: catalog-products
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8091'
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      discovery.type: single-node
+      plugins.security.disabled: 'true'
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+    - 9200:9200
+    - 9600:9600
+    volumes:
+    - opensearch_data:/usr/share/opensearch/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -fsS http://localhost:9200/_cluster/health >/dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  cart-api:
+    build: ./cart-service
+    environment:
+      CART_DB_HOST: db
+      CART_DB_PORT: 3306
+      CART_DB_NAME: alibozar_cart
+      CART_DB_USER: root
+      CART_DB_PASSWORD: local_root_change_me
+      PRICING_BASE_URL: http://pricing-api:8092
+    depends_on:
+      db:
+        condition: service_healthy
+      pricing-api:
+        condition: service_started
+    restart: unless-stopped
+    expose:
+    - '8093'
+  checkout-api:
+    build: ./checkout-service
+    environment:
+      CHECKOUT_DB_HOST: db
+      CHECKOUT_DB_PORT: 3306
+      CHECKOUT_DB_NAME: alibozar_checkout
+      CHECKOUT_DB_USER: root
+      CHECKOUT_DB_PASSWORD: local_root_change_me
+      CATALOG_SERVICE_URL: http://catalog-api:8090
+      CATALOG_INTERNAL_SERVICE_TOKEN: ${CATALOG_INTERNAL_SERVICE_TOKEN:?Set CATALOG_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
+      WMS_SERVICE_URL: http://wms-api:8085
+      WMS_INTERNAL_SERVICE_TOKEN: ${WMS_INTERNAL_SERVICE_TOKEN:?Set WMS_INTERNAL_SERVICE_TOKEN}
+      CART_BASE_URL: http://cart-api:8093
+      PRICING_BASE_URL: http://pricing-api:8092
+      CUSTOMER_SERVICE_URL: http://customer-api:8098
+      CUSTOMER_INTERNAL_SERVICE_TOKEN: ${CUSTOMER_INTERNAL_SERVICE_TOKEN:?Set CUSTOMER_INTERNAL_SERVICE_TOKEN}
+      SHIPPING_SERVICE_URL: http://shipping-api:8104
+      ORDER_SERVICE_URL: http://order-api:8086
+      ORDER_INTERNAL_SERVICE_TOKEN: ${ORDER_INTERNAL_SERVICE_TOKEN:?Set ORDER_INTERNAL_SERVICE_TOKEN}
+    depends_on:
+      db:
+        condition: service_healthy
+      cart-api:
+        condition: service_started
+      pricing-api:
+        condition: service_started
+      customer-api:
+        condition: service_started
+      shipping-api:
+        condition: service_started
+      order-api:
+        condition: service_started
+      catalog-api:
+        condition: service_started
+      wms-api:
+        condition: service_started
+    restart: unless-stopped
+    expose:
+    - '8094'
+  identity-api:
+    build: ./identity-service
+    environment:
+      IDENTITY_DB_HOST: db
+      IDENTITY_DB_PORT: 3306
+      IDENTITY_DB_NAME: alibozar_identity
+      IDENTITY_DB_USER: root
+      IDENTITY_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+      ACCESS_TOKEN_TTL: 900
+      REFRESH_TOKEN_TTL: 2592000
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8095'
+  seller-api:
+    build: ./seller-service
+    environment:
+      SELLER_DB_HOST: db
+      SELLER_DB_PORT: 3306
+      SELLER_DB_NAME: alibozar_seller
+      SELLER_DB_USER: root
+      SELLER_DB_PASSWORD: local_root_change_me
+      IDENTITY_DB_NAME: alibozar_identity
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+      identity-api:
+        condition: service_started
+    restart: unless-stopped
+    expose:
+    - '8096'
+  media-api:
+    build: ./media-service
+    environment:
+      MEDIA_DB_HOST: db
+      MEDIA_DB_PORT: 3306
+      MEDIA_DB_NAME: alibozar_media
+      MEDIA_DB_USER: root
+      MEDIA_DB_PASSWORD: local_root_change_me
+      MEDIA_STORAGE_PATH: /var/lib/alibozar-media
+      MEDIA_MAX_BYTES: 10485760
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    volumes:
+    - media_data:/var/lib/alibozar-media
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8100'
+  notification-api:
+    build: ./notification-service
+    environment:
+      NOTIFY_DB_HOST: db
+      NOTIFY_DB_PORT: 3306
+      NOTIFY_DB_NAME: alibozar_notification
+      NOTIFY_DB_USER: root
+      NOTIFY_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8099'
+  notification-worker:
+    build: ./notification-service
+    command:
+    - sh
+    - -lc
+    - while true; do php src/Worker.php 20 || true; sleep 3; done
+    environment:
+      NOTIFY_DB_HOST: db
+      NOTIFY_DB_PORT: 3306
+      NOTIFY_DB_NAME: alibozar_notification
+      NOTIFY_DB_USER: root
+      NOTIFY_DB_PASSWORD: local_root_change_me
+    depends_on:
+      db:
+        condition: service_healthy
+      notification-api:
+        condition: service_started
+    restart: unless-stopped
+  customer-api:
+    build: ./customer-service
+    environment:
+      CUSTOMER_DB_HOST: db
+      CUSTOMER_DB_PORT: 3306
+      CUSTOMER_DB_NAME: alibozar_customer
+      CUSTOMER_DB_USER: root
+      CUSTOMER_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+      CUSTOMER_INTERNAL_SERVICE_TOKEN: ${CUSTOMER_INTERNAL_SERVICE_TOKEN:?Set CUSTOMER_INTERNAL_SERVICE_TOKEN}
+      INTERNAL_AUTH_REPLAY_DIR: /tmp/alibozar-internal-auth-replay
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8098'
+  seller-finance-api:
+    build: ./seller-finance-service
+    environment:
+      FINANCE_DB_HOST: db
+      FINANCE_DB_PORT: 3306
+      FINANCE_DB_NAME: alibozar_finance
+      FINANCE_DB_USER: root
+      FINANCE_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8097'
+  review-api:
+    build: ./review-service
+    environment:
+      REVIEW_DB_HOST: db
+      REVIEW_DB_PORT: 3306
+      REVIEW_DB_NAME: alibozar_review
+      REVIEW_DB_USER: root
+      REVIEW_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8101'
+  promotion-api:
+    build: ./promotion-service
+    environment:
+      PROMO_DB_HOST: db
+      PROMO_DB_PORT: 3306
+      PROMO_DB_NAME: alibozar_promotion
+      PROMO_DB_USER: root
+      PROMO_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8102'
+  returns-api:
+    build: ./returns-service
+    environment:
+      RETURNS_DB_HOST: db
+      RETURNS_DB_PORT: 3306
+      RETURNS_DB_NAME: alibozar_returns
+      RETURNS_DB_USER: root
+      RETURNS_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8103'
+  analytics-api:
+    build: ./analytics-service
+    environment:
+      ANALYTICS_DB_HOST: db
+      ANALYTICS_DB_PORT: 3306
+      ANALYTICS_DB_NAME: alibozar_analytics
+      ANALYTICS_DB_USER: root
+      ANALYTICS_DB_PASSWORD: local_root_change_me
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in environment}
+      JWT_ISSUER: ${JWT_ISSUER:-alibozar-identity}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-alibozar-api}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    expose:
+    - '8105'
+  saga-recovery-worker:
+    build: ./saga-orchestrator
+    command:
+    - php
+    - src/RecoveryWorker.php
+    environment:
+      SAGA_DB_HOST: db
+      SAGA_DB_PORT: 3306
+      SAGA_DB_NAME: alibozar_saga
+      SAGA_DB_USER: root
+      SAGA_DB_PASSWORD: local_root_change_me
+      SAGA_RECOVERY_INTERVAL_SECONDS: 30
+      SAGA_RECOVERY_BATCH_SIZE: 100
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  wms_db: null
+  rabbitmq_data: null
+  opensearch_data: null
+  media_data: null

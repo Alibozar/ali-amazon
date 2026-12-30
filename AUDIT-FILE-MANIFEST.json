@@ -1,0 +1,1906 @@
+{
+  "algorithm": "sha256",
+  "file_count": 380,
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "95135dbd991971598b5b619c110397be1336b038db3f1ad193dbcc655f438180",
+      "size_bytes": 1443
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "3951536735d0e958b4195bf874b46acfd681ce31f4978e7800813cf35433353f",
+      "size_bytes": 98
+    },
+    {
+      "path": "AUDIT-QA-RESULTS.txt",
+      "sha256": "a8cd43be6d00c17527aebe86159a6546fb3ff4aa895a682f34cd8eba7d48ca08",
+      "size_bytes": 2472
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-46.md",
+      "sha256": "35c4acaccbafad96881c66e8a47d7ab89b2a1971627c9b11f6276a045149de0a",
+      "size_bytes": 10986
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-47.md",
+      "sha256": "a3988d26c2490f90012cd5c0fb72dfab490f9ffa87b99b2df9e322f72d6573c9",
+      "size_bytes": 3903
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-48.md",
+      "sha256": "1bf837d848fc420aea03c43953d59d561743c6eae4bc44fa565cb453325ebf2e",
+      "size_bytes": 5553
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-49.md",
+      "sha256": "4903efb92ff2a299e212cf4701a18a6cff7f2e1a25d2cf157fdf464791d5e944",
+      "size_bytes": 9940
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-52.md",
+      "sha256": "6e33c947051c15e7c6ad7b0d7fb9f837aa7326284f7b9a8a84668fe8f9461aa9",
+      "size_bytes": 3050
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-54.md",
+      "sha256": "b76b326935b3351111e6ad38f8de96ae46eb8c0816392ffc9dcf686b5e314823",
+      "size_bytes": 3341
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-55.md",
+      "sha256": "3bc31faea02e211791b3a1ebf38e691cbee565b09952cfb58e3dd5f88026e388",
+      "size_bytes": 2234
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-56.md",
+      "sha256": "1e506f7ba586b4dca5fd1ce571b992889a8936aac95d4aaa5e1e1d1e748391ae",
+      "size_bytes": 2339
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-57.md",
+      "sha256": "508175e07614cb490e2c55c0cb1fa2606f9427213a7fd918465d41334ada6c48",
+      "size_bytes": 1938
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-58.md",
+      "sha256": "1666ef2502bb4297db91f55c509039f8b81051952d126a13855a883c39dc7f90",
+      "size_bytes": 2024
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-59.md",
+      "sha256": "47558f347f3eace98297c933d957dbf22eb37452938e94a01bee06ba9e4dbe3a",
+      "size_bytes": 5416
+    },
+    {
+      "path": "AUDIT-REPORT-PHASE-01-61.md",
+      "sha256": "29ebf2424d9b721ecd6ca382d7f08651e34556f9e70591e74b6af9ecfee54a35",
+      "size_bytes": 1855
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "e548c1d85b79b0650e0d904920927dd0a3cf9b53f7c8ef47e2612fcef9d8c101",
+      "size_bytes": 353
+    },
+    {
+      "path": "PHASE-15.md",
+      "sha256": "fdf6e52052470d1a37b190acfab05840422202698f51d0d3e68e352cfc27387b",
+      "size_bytes": 587
+    },
+    {
+      "path": "PHASE-16.md",
+      "sha256": "c96520c02c8d673f361afe83e40d053985f47d4a9301dbe1495a7b0593507866",
+      "size_bytes": 560
+    },
+    {
+      "path": "PHASE-17.md",
+      "sha256": "a3d422bf27b529b50c97d363c47cd97a872685804d8eae414edfe8702f2d413d",
+      "size_bytes": 236
+    },
+    {
+      "path": "PHASE-18.md",
+      "sha256": "26ccbcdf0bafa8142a4b1a4d6ec299292ae6b80db48e26174b0fdfc0dc1fba84",
+      "size_bytes": 242
+    },
+    {
+      "path": "PHASE-19-VALIDATION.md",
+      "sha256": "a2f21c868dee4368227d1bfd349692864cf474ec11b717cd3ddaa5a68b09a593",
+      "size_bytes": 381
+    },
+    {
+      "path": "PHASE-19.md",
+      "sha256": "0b948671755a07c8e672587e22136902573f6512c5a66aea9f941f16bb283901",
+      "size_bytes": 1444
+    },
+    {
+      "path": "PHASE-20-VALIDATION.md",
+      "sha256": "302c0c4290f4f0257482db630bb56ce9c0153a7f85781dfebc861785680223f9",
+      "size_bytes": 606
+    },
+    {
+      "path": "PHASE-20.md",
+      "sha256": "68e39f92ee7df34fc5aee2b19231df2da21e35985e953101341f80601a14a874",
+      "size_bytes": 1142
+    },
+    {
+      "path": "PHASE-21-VALIDATION.md",
+      "sha256": "9aec4536238351061699c9019ba00a90988c637d3b0824c9dd0fa727a07848de",
+      "size_bytes": 625
+    },
+    {
+      "path": "PHASE-21.md",
+      "sha256": "306314ca42b2c9d93546747acc610d36361a16505406e2c521db94e6e5045313",
+      "size_bytes": 1256
+    },
+    {
+      "path": "PHASE-22-VALIDATION.md",
+      "sha256": "b7588e6d9b513d2542fd2adaa14f8c67c1e0e9f9f1ef4b2f4bfc9edd81e7e386",
+      "size_bytes": 460
+    },
+    {
+      "path": "PHASE-22.md",
+      "sha256": "135165dcb3abac2ed1d2cfc7e3bce461252ecacef5620f0f55ce6ceb094660fb",
+      "size_bytes": 2306
+    },
+    {
+      "path": "PHASE-23-VALIDATION.md",
+      "sha256": "feba4356fddf1d8e6af00299fc6bc9a81ce7cbf7d3ab8c245c3c50a85d7d4c36",
+      "size_bytes": 343
+    },
+    {
+      "path": "PHASE-23.md",
+      "sha256": "4b150c6c1338077d47629e297276b0d5e1afee0744cf456f336b7124571008da",
+      "size_bytes": 2751
+    },
+    {
+      "path": "PHASE-24-VALIDATION.md",
+      "sha256": "de5eef72baa21fc65ab6bb1ecf3e5c4d9257c1d3b14a44c293aa0e7c20a34b7f",
+      "size_bytes": 436
+    },
+    {
+      "path": "PHASE-24.md",
+      "sha256": "2fbe67fd0b0ef62ea143654210f420868e0674fbd2f35247452d58516ed24e72",
+      "size_bytes": 2802
+    },
+    {
+      "path": "PHASE-29.md",
+      "sha256": "1b55454fa89236635bf5d75a77cd77797a0fb33f39505d628d43b22851f24788",
+      "size_bytes": 302
+    },
+    {
+      "path": "PHASE-30.md",
+      "sha256": "4573cdcbd16cca5b4b715ce15dc6e7b86b3bd938abe2246d4556fb8a159c3765",
+      "size_bytes": 344
+    },
+    {
+      "path": "PHASE-31.md",
+      "sha256": "f937fc7355d5a3eb29809de05cc17ff6054b323b1f224c19406df4a9f9f861db",
+      "size_bytes": 445
+    },
+    {
+      "path": "PHASE-32.md",
+      "sha256": "5dfb6ffc6eb64caa422a3d08bd74e6da8f0d2e5aabda208bbcb5ef32394dde37",
+      "size_bytes": 447
+    },
+    {
+      "path": "PHASE-38-CHECKOUT-ADDRESS-SHIPPING-QUOTE.md",
+      "sha256": "9753d0573aaa15a9af8f15edcaaca512e2ca2f9647626d9e6bd277cd47568845",
+      "size_bytes": 2109
+    },
+    {
+      "path": "PHASE-39-CHECKOUT-ORDER-SAGA-INTEGRATION.md",
+      "sha256": "befa360146e1bfc70959f7a4c336645cf8b7030173c7d5f4d51ac108d6956f84",
+      "size_bytes": 2352
+    },
+    {
+      "path": "PHASE-40-CATALOG-INVENTORY-WAREHOUSE-INTEGRATION.md",
+      "sha256": "2a06c791b4b8ab58a4e5dae2041f99f66309fb837f1aeb02c1189dea49628dbf",
+      "size_bytes": 1853
+    },
+    {
+      "path": "PHASE-42-CATALOG-MULTI-WAREHOUSE-ROUTING.md",
+      "sha256": "b276fb62a7f3333956f3f9ff5534684d86d0a49edbe927e78b9bf200326025eb",
+      "size_bytes": 2594
+    },
+    {
+      "path": "PHASE-45-WAREHOUSE-STAFF-DASHBOARD.md",
+      "sha256": "dbf7249cab3db040230959cb5c974ca177f67d989cba552e7f4ed8df550bcf27",
+      "size_bytes": 2040
+    },
+    {
+      "path": "PHASE-46-PRODUCTION-SECURITY-INTEGRATION-TESTING.md",
+      "sha256": "4f96ca42a3f43aa7cdb0fabeae66ce1fc0a31410aa6e40a7c54c38cce345f2c6",
+      "size_bytes": 2248
+    },
+    {
+      "path": "PHASE-47-DATABASE-MIGRATION-MANAGEMENT.md",
+      "sha256": "0969a9c935c5816332aaabc46507005715007ffe2b59bf866f587852dcd095cd",
+      "size_bytes": 2620
+    },
+    {
+      "path": "PHASE-48-DATABASE-BACKUP-RESTORE-DR.md",
+      "sha256": "12bf593ebf423913ef6493b32a474f1e1afc9f5231701b5b82383eb17d560dcd",
+      "size_bytes": 3768
+    },
+    {
+      "path": "PHASE-49-CENTRALIZED-MONITORING-LOGGING-ALERTING.md",
+      "sha256": "cd8c5fbc6d65fff6e6f52ee8bb9efaf043d2f7f6dc63be5d3573d2668ef3a7d6",
+      "size_bytes": 3334
+    },
+    {
+      "path": "PHASE-50-CENTRALIZED-AUTH-AUTHORIZATION-SECURITY-HARDENING.md",
+      "sha256": "8593228f05d731929922121c3061bd830a132a2c36faf47bf6fe2c95459f8523",
+      "size_bytes": 3118
+    },
+    {
+      "path": "PHASE-51-ZERO-TRUST-SERVICE-TO-SERVICE-AUTH.md",
+      "sha256": "8c32f600666d2cf7d47257ad5424a6afe32b6b3063818461f269347cde374006",
+      "size_bytes": 2705
+    },
+    {
+      "path": "PHASE-52-MTLS-REPLAY-SECRET-ROTATION.md",
+      "sha256": "0aaf59a4f964c8a50ba00e7a4b90182a237a91a3b9a417404fd92e03f0c4e0c1",
+      "size_bytes": 3439
+    },
+    {
+      "path": "PHASE-53-NETWORK-SEGMENTATION-MTLS-READINESS.md",
+      "sha256": "62c4b9e47b70a2341ba4bc73331e8ca57c2a824cc1a72335f8fd543b5a81b824",
+      "size_bytes": 3484
+    },
+    {
+      "path": "PHASE-54-MTLS-PKI-CERTIFICATE-LIFECYCLE.md",
+      "sha256": "e8b3789fda775aa6511ff2271b0d14705e74e1a1bef6cf1306251ae58124ada2",
+      "size_bytes": 3120
+    },
+    {
+      "path": "PHASE-55-GATEWAY-MTLS-ENFORCEMENT.md",
+      "sha256": "4196e0b16c659d1ebd1950bb90b34f5b6c714d7da94063f3ef11b85a3db0ed22",
+      "size_bytes": 1972
+    },
+    {
+      "path": "PHASE-56-GATEWAY-UPSTREAM-MTLS-CLIENT.md",
+      "sha256": "d94ecb27e63f47bf148074d5c3290ec4442299bee0cb4f11f21eb519e77067e4",
+      "size_bytes": 1797
+    },
+    {
+      "path": "PHASE-57-PHP-MICROSERVICE-MTLS-FRONTENDS.md",
+      "sha256": "1db19972d56b5912e933d9d24b3a219dba54c71669584d98f4875a9081c03ea0",
+      "size_bytes": 1337
+    },
+    {
+      "path": "PHASE-58-CHECKOUT-EAST-WEST-MTLS.md",
+      "sha256": "f63ff0f83cf19f92ae60ad7eada0adaaa18c432d020eee95717e6975cdb153f3",
+      "size_bytes": 2249
+    },
+    {
+      "path": "PHASE-59-RABBITMQ-EAST-WEST-MTLS.md",
+      "sha256": "7be27c50670b4e542a43d41e366c0d9a8c9995db9756b41a12a92c01ef25a238",
+      "size_bytes": 2836
+    },
+    {
+      "path": "PHASE-60-MYSQL-MTLS-SECURITY.md",
+      "sha256": "6b15a0e5008b259d28461e049bfbbac3179b6d7fe52b42aad5bc26758c66b81b",
+      "size_bytes": 2160
+    },
+    {
+      "path": "PHASE-61-DATABASE-IDENTITY-LEAST-PRIVILEGE.md",
+      "sha256": "ededf548a6f5a8c548a5b6cd438c201ac694d6623e88cf09ad3e5e36975ee206",
+      "size_bytes": 3392
+    },
+    {
+      "path": "README.md",
+      "sha256": "5f7d927cafe1892fb8c2767e16f71e0568bbc0bc965e676304d6a5c90787aba4",
+      "size_bytes": 15479
+    },
+    {
+      "path": "admin-panel/Dockerfile",
+      "sha256": "11a18a928f85f6efe737885757e922ec16af146d4e1a75831de313e8b882936b",
+      "size_bytes": 116
+    },
+    {
+      "path": "admin-panel/nginx.conf",
+      "sha256": "e3a4b64c5ec80bec74b6df0e053d98842dd078b73647459d2f332634dafbd10a",
+      "size_bytes": 935
+    },
+    {
+      "path": "admin-panel/public/app.js",
+      "sha256": "0171071904499cbcb4a54c8df90f0a3242b9b90f45466957f6d360bf165dce37",
+      "size_bytes": 10844
+    },
+    {
+      "path": "admin-panel/public/index.html",
+      "sha256": "60fa30e54fecd5e64d67f346df478f0f2bfd4febb1fe7cdca7a3f60170bdeb01",
+      "size_bytes": 2796
+    },
+    {
+      "path": "admin-panel/public/styles.css",
+      "sha256": "fdb0215b33a3f00358926570a397505a1c8682b2f155b88844bc9d9b84968961",
+      "size_bytes": 6034
+    },
+    {
+      "path": "analytics-service/Dockerfile",
+      "sha256": "e0fd9fc005456205da40f8d07a48aba6a88ba8be54ca50fbb1fada80b34fc64a",
+      "size_bytes": 141
+    },
+    {
+      "path": "analytics-service/database/001_analytics.sql",
+      "sha256": "91495dd307d495b0685b9606543527a95de4526d337bfbc58042f24142b4944a",
+      "size_bytes": 1600
+    },
+    {
+      "path": "analytics-service/docs/PHASE26.md",
+      "sha256": "d7e312728924cf74e2a20a0aa3a36a3c962730bdae9b1557f486e481a29aebae",
+      "size_bytes": 2208
+    },
+    {
+      "path": "analytics-service/public/index.php",
+      "sha256": "13363a74ead291256f38227e6157c9ad71a5fd561726eb03774cee86c8fabad7",
+      "size_bytes": 1555
+    },
+    {
+      "path": "analytics-service/src/AnalyticsService.php",
+      "sha256": "05f03eb9dc60a52d65c5ad6cce345e595eaa360254ebe597adae096cf2b89e25",
+      "size_bytes": 6672
+    },
+    {
+      "path": "api-gateway/.env.example",
+      "sha256": "864942e4e765bbcf1473ea666d59e17be3864a937428ad3378d02029fadec0ca",
+      "size_bytes": 829
+    },
+    {
+      "path": "api-gateway/Dockerfile",
+      "sha256": "a1e93255bfb47d6b5391ed3f3afe2188101123522c92a53fa037ba2647f6bb0f",
+      "size_bytes": 314
+    },
+    {
+      "path": "api-gateway/README.md",
+      "sha256": "bbf9af31561328e672494e999477d6e336b5f18e998ea44f6f56d2f9a9abb8d0",
+      "size_bytes": 5265
+    },
+    {
+      "path": "api-gateway/cmd/gateway/main.go",
+      "sha256": "5a6ac72d1a1d9171fa5b6377ed4ad7f5abfc6fa5f12492121556db6eed9b045a",
+      "size_bytes": 3221
+    },
+    {
+      "path": "api-gateway/docker-compose.gateway.yml",
+      "sha256": "cceb226627cd63c2aa0d43d05c2a29b4429c7474b89be8fb74d9a8f123d8b4bb",
+      "size_bytes": 2116
+    },
+    {
+      "path": "api-gateway/go.mod",
+      "sha256": "d8d74f831502e7a480b65bedf49ba1c42adae398766cd934c3c6c3993cbc9d0a",
+      "size_bytes": 37
+    },
+    {
+      "path": "api-gateway/internal/gateway/gateway.go",
+      "sha256": "aaa30dc8eceb3c45635643bfca2e7d2342c91242d788253cfb1dec593c418f75",
+      "size_bytes": 15990
+    },
+    {
+      "path": "api-gateway/internal/gateway/gateway_test.go",
+      "sha256": "5ccdd2673cf5927c097b1d5399cf475cb22f4a19ff60e6491870109d92368487",
+      "size_bytes": 12648
+    },
+    {
+      "path": "api-gateway/internal/gateway/mtls.go",
+      "sha256": "9d6e99cfc36b838f8c269bc801dd6a7bc9c283cac3dd7a6a5dee7b536c2be874",
+      "size_bytes": 1940
+    },
+    {
+      "path": "api-gateway/internal/gateway/mtls_test.go",
+      "sha256": "b89a2b10ca34b7f3c687448622b80bfa7f7f7026cbdaea0f811025e79407198a",
+      "size_bytes": 7310
+    },
+    {
+      "path": "cart-service/Dockerfile",
+      "sha256": "b29da4685e16e5df08fe1c3d24f4c01942307367c3d997e08369da75e63655c9",
+      "size_bytes": 141
+    },
+    {
+      "path": "cart-service/composer.json",
+      "sha256": "dc9212502917d55aec378aff42c5df54f49304d2fdcf1a044c18c1ea0eecf1bc",
+      "size_bytes": 191
+    },
+    {
+      "path": "cart-service/database/001_cart.sql",
+      "sha256": "b25fe8c47c12b0f282cc663f3b2844d5f7c702b041620b9d65a9b85f05c94828",
+      "size_bytes": 1677
+    },
+    {
+      "path": "cart-service/docs/CART_CONTRACT.md",
+      "sha256": "a8f78ff86e02401169782d5d5ae4c4cb8494b90388727acf830fa1773223090a",
+      "size_bytes": 1280
+    },
+    {
+      "path": "cart-service/public/index.php",
+      "sha256": "75a4a5d86f1326ad80f3f9684e16d4362de4799e7500ba8eb88782d964360d12",
+      "size_bytes": 488
+    },
+    {
+      "path": "cart-service/src/CartRepository.php",
+      "sha256": "adb7538d5af66f98eabbef323f0e6e17a6723f343eb4473214ea24ce97056196",
+      "size_bytes": 5041
+    },
+    {
+      "path": "cart-service/src/Database.php",
+      "sha256": "bd44a6ae7e90b4af95ec82ad3cde78ada33a849ef6fbc5497ae20cb4ef2cb362",
+      "size_bytes": 1912
+    },
+    {
+      "path": "cart-service/src/Http.php",
+      "sha256": "d0159b92950fced052a251998fbf272eb86f61c944615cb1a78cb624ad3addcc",
+      "size_bytes": 1870
+    },
+    {
+      "path": "cart-service/src/PricingClient.php",
+      "sha256": "6ede1da8b4a7304088b737261d443dd9f70d3e21ac68bcff364dcc75ecb2f4ef",
+      "size_bytes": 916
+    },
+    {
+      "path": "cart-service/tests/PHASE13_ACCEPTANCE.md",
+      "sha256": "a48a3537dc696fb631ac7b9897de42b7352ada10c298747d20b4ddbaba335e17",
+      "size_bytes": 526
+    },
+    {
+      "path": "catalog-service/Dockerfile",
+      "sha256": "4697ce6da286df668a997c1da8cdcd0d8f04b04d9c9e5038544af3da455f5fab",
+      "size_bytes": 302
+    },
+    {
+      "path": "catalog-service/composer.json",
+      "sha256": "f41020bea9664c66975d147b95ec52e7339a7e695524759245b6545943fb5352",
+      "size_bytes": 255
+    },
+    {
+      "path": "catalog-service/database/001_catalog.sql",
+      "sha256": "c4c81228f176288bcfdc716232bef618a4fa3ee301f2a269611d00b680ecefed",
+      "size_bytes": 4097
+    },
+    {
+      "path": "catalog-service/database/migrations/002_outbox_reliability.sql",
+      "sha256": "061712e20d0283fc557ac770ca869e03473116bc6aea5a1d6a852699938a61ec",
+      "size_bytes": 405
+    },
+    {
+      "path": "catalog-service/database/migrations/003_variant_warehouse.sql",
+      "sha256": "6eba4c5bd96ddb5ea495465121a49ba79fb594270a22ed1114d9e2dd62c9b4fa",
+      "size_bytes": 166
+    },
+    {
+      "path": "catalog-service/database/migrations/004_variant_multi_warehouse.sql",
+      "sha256": "6d24aa4f6f674755af0e45f9dbbde5f07b404364acd56f0562fa459fa2e353ef",
+      "size_bytes": 884
+    },
+    {
+      "path": "catalog-service/docs/CATALOG_BOUNDARIES.md",
+      "sha256": "cf36312e5a7573c89333a56726ccab1e01f9718b55b18064bef7a9d07990c28a",
+      "size_bytes": 1443
+    },
+    {
+      "path": "catalog-service/public/index.php",
+      "sha256": "213807903e73a32c785760239e829f3ad0bdf27fc55304c96ba9f99cef6bb43d",
+      "size_bytes": 377
+    },
+    {
+      "path": "catalog-service/src/CatalogService.php",
+      "sha256": "da36ba4f214e63ce3fc1f392fa190f4c526b8fbf57fff6935489071f7d2c66cf",
+      "size_bytes": 8832
+    },
+    {
+      "path": "catalog-service/src/Database.php",
+      "sha256": "f9fefc255029d71481816f2bf97b4ad4b0f5ae7815998e88f4ec4a47af1ad65c",
+      "size_bytes": 1945
+    },
+    {
+      "path": "catalog-service/src/Http.php",
+      "sha256": "836be014b3f87e9cdce15fb787e8b30d0bc30d15f06344e6d9a7dd0d3ee82c83",
+      "size_bytes": 2235
+    },
+    {
+      "path": "catalog-service/src/InternalServiceAuth.php",
+      "sha256": "878b4ca871b0f19140c2a6b98e41fb9dab650c00775f2640310acc332b3bed8a",
+      "size_bytes": 2564
+    },
+    {
+      "path": "catalog-service/src/OutboxPublisher.php",
+      "sha256": "75caca79159214661d221292e569d09b836d83bf7d682074ad5dd39e11208d72",
+      "size_bytes": 2563
+    },
+    {
+      "path": "catalog-service/src/PublishOutbox.php",
+      "sha256": "03da3b4e6031fe708b61f98ba5613e769a9de22acc232694b9320eeb49e1eda5",
+      "size_bytes": 350
+    },
+    {
+      "path": "catalog-service/tests/PHASE10_ACCEPTANCE.md",
+      "sha256": "c88a0f9452804ed1b647a6ff539bf5d6a5013f0d77720f74f75f81a65361151b",
+      "size_bytes": 959
+    },
+    {
+      "path": "checkout-service/Dockerfile",
+      "sha256": "c48e131f90a779253a7ea7ef93a308e9b512705220a08ddd0afa05974789a7c7",
+      "size_bytes": 141
+    },
+    {
+      "path": "checkout-service/composer.json",
+      "sha256": "ad2acac189f6361b799e14cd353324a35d83ab24958ea8ea17e7c1faed96734b",
+      "size_bytes": 203
+    },
+    {
+      "path": "checkout-service/database/001_checkout.sql",
+      "sha256": "3f9fbacad67d225708c2d65b7925c47b4d72f84117aa3a973e74e8c57744a30e",
+      "size_bytes": 1920
+    },
+    {
+      "path": "checkout-service/database/002_shipping_quote_snapshot.sql",
+      "sha256": "657d75f6cbf66a3802bd33e0a29f5ce38defe8de4b13f10f1b190fb51b8759b6",
+      "size_bytes": 264
+    },
+    {
+      "path": "checkout-service/database/003_order_handoff.sql",
+      "sha256": "58ec6b1b8704a284e9f1cc9759aeb63d65ee4331b81f7cd28778ce84e7710b9b",
+      "size_bytes": 326
+    },
+    {
+      "path": "checkout-service/database/migrations/004_multi_warehouse_routing.sql",
+      "sha256": "0910ff44dc8d9b866b0076606a9b3b3f51ae39ff102ec67901236139c4f6e611",
+      "size_bytes": 216
+    },
+    {
+      "path": "checkout-service/docs/CHECKOUT_CONTRACT.md",
+      "sha256": "d5dc2b5359b22ed4eeeb9f0b3f0d3351eee4bf2bf36d57dd77c4d49fe1fcb361",
+      "size_bytes": 1315
+    },
+    {
+      "path": "checkout-service/public/index.php",
+      "sha256": "4cae3a057d9e432395ce3424caea89911d1134e1edf92ae8281cd42ee4cebd72",
+      "size_bytes": 506
+    },
+    {
+      "path": "checkout-service/src/CheckoutRepository.php",
+      "sha256": "45e35b2ce8da659ef2430a3efdab8af9281bfd18649089281fb5bd1d3fa3a2dc",
+      "size_bytes": 13057
+    },
+    {
+      "path": "checkout-service/src/Database.php",
+      "sha256": "20c61401676f7a2d6b38e070f30bb2919e8a25598d11c3c74f00104ee5267284",
+      "size_bytes": 1956
+    },
+    {
+      "path": "checkout-service/src/Http.php",
+      "sha256": "8f422cd3ddc131858225575000fd568e189bd4f97488f5ab0e436424d1524342",
+      "size_bytes": 1546
+    },
+    {
+      "path": "checkout-service/src/HttpClient.php",
+      "sha256": "bad439e94153061d43fc6077c29567dda00370feaddc45b8462e207a6e80f963",
+      "size_bytes": 3802
+    },
+    {
+      "path": "checkout-service/tests/PHASE14_ACCEPTANCE.md",
+      "sha256": "50200e0d1a4a1fa2113d58cfb44176887730f55ee47cac8747003e95b4c4a306",
+      "size_bytes": 557
+    },
+    {
+      "path": "composer.json",
+      "sha256": "d60ac4be4761f56fcdc8a087fe54e2eac13c1beecba4ec3a4413f380197a1b04",
+      "size_bytes": 276
+    },
+    {
+      "path": "customer-service/Dockerfile",
+      "sha256": "20113f7dc3744c63683cfbb76a157275329fd3892e0d4aa216eb0dbb55018381",
+      "size_bytes": 141
+    },
+    {
+      "path": "customer-service/README.md",
+      "sha256": "36516334c670e572c8f054e47250e700035d095e5884f08e9cd76969f4a540d1",
+      "size_bytes": 1169
+    },
+    {
+      "path": "customer-service/database/001_customer.sql",
+      "sha256": "2db50c1ba133b5d7c0917da27215841b9691060efebf64673a511e6b6abfc51c",
+      "size_bytes": 3022
+    },
+    {
+      "path": "customer-service/public/index.php",
+      "sha256": "78067d50a7cacc5169461ed1a5a85b9d83db3db53cf9beab413c779f23e3bff5",
+      "size_bytes": 450
+    },
+    {
+      "path": "customer-service/src/CustomerApi.php",
+      "sha256": "1b3c0f4d67c59d1399e401654227f3400be283987c4ccb5efd458833d4aae600",
+      "size_bytes": 9547
+    },
+    {
+      "path": "customer-service/src/InternalServiceAuth.php",
+      "sha256": "878b4ca871b0f19140c2a6b98e41fb9dab650c00775f2640310acc332b3bed8a",
+      "size_bytes": 2564
+    },
+    {
+      "path": "database/001_init.sql",
+      "sha256": "dd6fc4630429845c44d9567cdeb10d98f1707c972d81ee1d9dacae0174c82e34",
+      "size_bytes": 1175
+    },
+    {
+      "path": "database/004_reservation_outbox.sql",
+      "sha256": "f1829b7152468117fe91ac21faa24277559b68ca7c49bb14eb73dce6fe83e5ad",
+      "size_bytes": 443
+    },
+    {
+      "path": "database/005_phase33_command_inbox.sql",
+      "sha256": "7373e9d2aeb098d4e3d44cfa05ef3a7d004854191278c5703340e611f99baf31",
+      "size_bytes": 297
+    },
+    {
+      "path": "database/migrations/005_command_inbox_results.sql",
+      "sha256": "c464fb2ef9916261d3040e94ef695f9a2968c24c630e078082a348fb6c4670d7",
+      "size_bytes": 646
+    },
+    {
+      "path": "database/migrations/006_multi_warehouse_allocation.sql",
+      "sha256": "623a9c52c987e83ec658da5ee1bc6e2c0609726f2b52139b0f990fca785399a4",
+      "size_bytes": 426
+    },
+    {
+      "path": "database/migrations/manifest.json",
+      "sha256": "a9460b096fcccf14370ec125b17c3ee498017efa8bb395a4232f193e7cb9ae82",
+      "size_bytes": 4161
+    },
+    {
+      "path": "docker-compose.db-identities.yml",
+      "sha256": "675ed67bb9d80ff9a3e26107f82f3fa6db1d7d38c1cc8f89fa689f1179dd33a8",
+      "size_bytes": 2216
+    },
+    {
+      "path": "docker-compose.mtls-frontends.yml",
+      "sha256": "2fe18df365616d21bdd491d465782aa9cece04a948b637219822f4c2b0e09355",
+      "size_bytes": 9412
+    },
+    {
+      "path": "docker-compose.mysql-mtls.yml",
+      "sha256": "b32a351e45d3cff979cc17e8f0a4390a1d6d3ef94136c9f603ae0ee8dc0885aa",
+      "size_bytes": 9074
+    },
+    {
+      "path": "docker-compose.rabbitmq-mtls.yml",
+      "sha256": "e286a5116fa170f2cb1eb502e68c05bb97d75dae2063218a7aa292137df184f6",
+      "size_bytes": 5765
+    },
+    {
+      "path": "docker-compose.security.yml",
+      "sha256": "10987e283535d0e1c339bfc9f77fef1a44d20d396c9f87ac91cfb9613c560e75",
+      "size_bytes": 3023
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "a23d53d995e131861e47035fa37af3f6bee07c6f4e77fe75d39f777a9d30cba5",
+      "size_bytes": 24256
+    },
+    {
+      "path": "docs/EVENT_CONTRACTS.md",
+      "sha256": "104f3fc096425e862ec282edf28de442f567380bbf27f5b65fa567aa7f7dd6fe",
+      "size_bytes": 2040
+    },
+    {
+      "path": "docs/MIGRATION_ORDER.md",
+      "sha256": "24a599ff316fbee5a0e2d83d94095c89ea2bbd3fd32507d3cdff03d605fd4e23",
+      "size_bytes": 1608
+    },
+    {
+      "path": "docs/PHASE27_ADMIN_PANEL.md",
+      "sha256": "08d60a7978ad16afe75c2bc7f3e44e3c645d12d1286c5492361547a672d900df",
+      "size_bytes": 2135
+    },
+    {
+      "path": "docs/PHASE28_SECURITY_INTEGRATION_READINESS.md",
+      "sha256": "6aadc7f0581350900acae90e890b3b9ce4a57b7e0a0dce84d51706bbfac68ea0",
+      "size_bytes": 4438
+    },
+    {
+      "path": "docs/PHASE29_QA_INTEGRATION_TESTING.md",
+      "sha256": "7b9a59de9d143fae56010c6884795221fc2715aabf782bea7d5988b26b63773f",
+      "size_bytes": 3003
+    },
+    {
+      "path": "docs/PHASE30_EVENT_DRIVEN_INTEGRATION.md",
+      "sha256": "a243b03b94cd6582f2c77ac86f75e6db214a3dcf45001d862915eaf45f6b08de",
+      "size_bytes": 2510
+    },
+    {
+      "path": "docs/PHASE31_RELIABLE_MESSAGING.md",
+      "sha256": "3c65eaadb577efbed29b7a688b1cbad6252f910849137da73f905d55727708f9",
+      "size_bytes": 2695
+    },
+    {
+      "path": "docs/PHASE32_DISTRIBUTED_SAGA_RECOVERY.md",
+      "sha256": "ab8b317756824b9f2c8686972bfc67acae3e0c79cda9f53adcaa4ed82710d734",
+      "size_bytes": 2936
+    },
+    {
+      "path": "docs/PHASE33_WMS_PAYMENT_INTEGRATION.md",
+      "sha256": "0d81270a6b46fd112d41facb6637473dedf0ce361f3f2e1cb74f20a7a663b7b3",
+      "size_bytes": 3559
+    },
+    {
+      "path": "docs/PHASE34_WMS_COMMAND_RELIABILITY.md",
+      "sha256": "607baf677b3add1d8ffcd24e7e386bd1db48e29ff927515907ff931bd464d784",
+      "size_bytes": 2354
+    },
+    {
+      "path": "docs/PHASE35_ORDER_LIFECYCLE_SAGA_INTEGRATION.md",
+      "sha256": "0c7bce0e6920ddfed93ba2d8c9717582495e960261ba3a9903933a18ba2ba98f",
+      "size_bytes": 2914
+    },
+    {
+      "path": "docs/PHASE36_FULFILLMENT_SHIPPING_INTEGRATION.md",
+      "sha256": "4f6aad042d1afe351b075b2387e4a3ecd725cc862bf47756764a33a814caae57",
+      "size_bytes": 2584
+    },
+    {
+      "path": "docs/PHASE37_CUSTOMER_ADDRESS_DELIVERY_QUOTE.md",
+      "sha256": "b441d6d2ee11f37046a4c6e872b243c1a50a1d4da60a334014ac183d13807d2d",
+      "size_bytes": 2439
+    },
+    {
+      "path": "docs/PHASE41_MULTI_WAREHOUSE_ALLOCATION.md",
+      "sha256": "ed2d7698203c502dc12ced83f32e84f2a42f7e8b2f494ea4687a18d60095a0c3",
+      "size_bytes": 2772
+    },
+    {
+      "path": "docs/PHASE43_SPLIT_SHIPMENT_MANAGEMENT.md",
+      "sha256": "a5d99d0d3d24356eb77cc982d920fc19fc2122ba2386f648a881c98ff88dfcda",
+      "size_bytes": 2541
+    },
+    {
+      "path": "docs/event-envelope-v1.schema.json",
+      "sha256": "8f9d5987dd47f7cb56e08e7321fd69beb9cb08510821d91d45e5af66c7f1b18c",
+      "size_bytes": 1006
+    },
+    {
+      "path": "fulfillment-service/Dockerfile",
+      "sha256": "746bb56f713806d5e67d912b22fe663fee25c029e59d300c7a42e4393e92383b",
+      "size_bytes": 302
+    },
+    {
+      "path": "fulfillment-service/composer.json",
+      "sha256": "7fbc16dbcfda98bb4089c8523a9d14ab251d4241f8c8cd60b00977cfd6e2b9bc",
+      "size_bytes": 315
+    },
+    {
+      "path": "fulfillment-service/database/000_create_database.sql",
+      "sha256": "4eeacf0971f5936d255542dbaf36a3d49030ddca67cbdf3be832035eb4122593",
+      "size_bytes": 103
+    },
+    {
+      "path": "fulfillment-service/database/001_fulfillment.sql",
+      "sha256": "89a30384bd2f0c15d43a9dcd92b482f2ff204c39fe8b0497d05869f88c0a388c",
+      "size_bytes": 2680
+    },
+    {
+      "path": "fulfillment-service/database/migrations/002_outbox_reliability.sql",
+      "sha256": "3a01ae3ef6346ec2a2c035ed2ca7a69f13a8b9de3f357ec6f60be73faa2b7ebf",
+      "size_bytes": 417
+    },
+    {
+      "path": "fulfillment-service/database/migrations/003_order_ready_inbox.sql",
+      "sha256": "94452147cb6a991b560bb6d0fe6e97a71c0133df9d299de472e8e57cd9b28b2b",
+      "size_bytes": 408
+    },
+    {
+      "path": "fulfillment-service/database/migrations/004_split_shipments.sql",
+      "sha256": "604dcfc107d8231bcbbb75647a0171e6ce84d5e1abca54f99a53365916cd292e",
+      "size_bytes": 1515
+    },
+    {
+      "path": "fulfillment-service/database/migrations/005_warehouse_picking_packing.sql",
+      "sha256": "48c20fdc95a92b08c149f3d9197cbf54eded57c1f03f2725a2d3a756280a69a2",
+      "size_bytes": 3231
+    },
+    {
+      "path": "fulfillment-service/database/migrations/006_warehouse_staff_dashboard.sql",
+      "sha256": "26d2b31d26b4a297b46b1fc0151718e01bd749503393536108dd8707ad9a5ece",
+      "size_bytes": 715
+    },
+    {
+      "path": "fulfillment-service/docs/FULFILLMENT_LIFECYCLE.md",
+      "sha256": "dcb8f50346691051c52ddca2bcb2b9ef5e5aba6d33483557fcb98b223e070441",
+      "size_bytes": 1191
+    },
+    {
+      "path": "fulfillment-service/docs/PHASE44_WAREHOUSE_OPERATIONS.md",
+      "sha256": "ed75461d26ec7b2c37b6c971a226a00770f7d4636089da9277fe7999ca5da255",
+      "size_bytes": 2324
+    },
+    {
+      "path": "fulfillment-service/public/index.php",
+      "sha256": "fdbfd8063e249a5aa77082f3d0a4f88949ede210d14137f9d9c6884da7249e6d",
+      "size_bytes": 423
+    },
+    {
+      "path": "fulfillment-service/src/AmqpConnection.php",
+      "sha256": "4395c40bdf261475b3fa5c66122d01fee8f3411c9a52ec81a5d180b3bc738152",
+      "size_bytes": 1947
+    },
+    {
+      "path": "fulfillment-service/src/Database.php",
+      "sha256": "59c591f408942d83d82db7ae532a07de43e9cda90b8882994d6fad3202f595bd",
+      "size_bytes": 1976
+    },
+    {
+      "path": "fulfillment-service/src/FulfillmentService.php",
+      "sha256": "50629845adebe66d4ced61f16ec73bbebb2cad817f7bdddf4fddce131b119e6f",
+      "size_bytes": 15412
+    },
+    {
+      "path": "fulfillment-service/src/Http.php",
+      "sha256": "70055ae0537328f51de367700fb973bd86fdb38170f48eac13293f547b9c5128",
+      "size_bytes": 6670
+    },
+    {
+      "path": "fulfillment-service/src/OrderReadyConsumer.php",
+      "sha256": "bd1710b577f9fc69eed53e4adf248fa9af7922f78b85c1a5618ccbed9082302e",
+      "size_bytes": 2739
+    },
+    {
+      "path": "fulfillment-service/src/OutboxPublisher.php",
+      "sha256": "7fb294073a74f2f7337a298a967e4abe5d17756173990a011f80682e02438658",
+      "size_bytes": 3411
+    },
+    {
+      "path": "fulfillment-service/src/PublishOutbox.php",
+      "sha256": "74442e0abb2694df5c76f80c7f21357c64b22071149d30f04fb55138273ddcad",
+      "size_bytes": 327
+    },
+    {
+      "path": "fulfillment-service/src/WarehouseOpsService.php",
+      "sha256": "0f526dcf8fa386272f1b60630d393b6f47e1dc192145c816f3a649d12644064c",
+      "size_bytes": 12022
+    },
+    {
+      "path": "fulfillment-service/src/WarehouseStaffService.php",
+      "sha256": "d3de2ad0436a95e130cf54fc8ca17122b393bab27bc07f809d9ce197f9ea1157",
+      "size_bytes": 5166
+    },
+    {
+      "path": "fulfillment-service/tests/PHASE43_ACCEPTANCE.md",
+      "sha256": "54fddad87c5a2520949e2785ca434b565a64e345dcc0e2ff74c7920ad9a82ac5",
+      "size_bytes": 830
+    },
+    {
+      "path": "fulfillment-service/tests/PHASE9_ACCEPTANCE.md",
+      "sha256": "bba7081ef22e9eec3c812af402b0faa483c055ca3c2ab87202fd93e11fc381c4",
+      "size_bytes": 1271
+    },
+    {
+      "path": "identity-service/Dockerfile",
+      "sha256": "17af2c82dbb7e01c4132792cd3f02ce5f5c0342d7579f103e53c187cb9291170",
+      "size_bytes": 141
+    },
+    {
+      "path": "identity-service/README.md",
+      "sha256": "62a05c1335f3e7b92e7a01fff4b684ca465ffae241fa5c08840a0274ee1fc956",
+      "size_bytes": 2334
+    },
+    {
+      "path": "identity-service/database/001_identity.sql",
+      "sha256": "3449a69157778a74a3d06dd34194ee985ef36e103f653f94d76e5123c727c125",
+      "size_bytes": 1057
+    },
+    {
+      "path": "identity-service/public/index.php",
+      "sha256": "745517529946261be8e4b00b0cd7bba06123b2815f8eaabfbdc1d038893ebff1",
+      "size_bytes": 1962
+    },
+    {
+      "path": "identity-service/src/Identity.php",
+      "sha256": "3e96bd99aeb0271eb721c7e50d7f0166fcfcf147dc8943658e0d433792ba26a4",
+      "size_bytes": 8205
+    },
+    {
+      "path": "media-service/Dockerfile",
+      "sha256": "9885a44e71019e70bbf1563e1bc11096d83f51d2fe03fad68e321c0a0976dba1",
+      "size_bytes": 259
+    },
+    {
+      "path": "media-service/README.md",
+      "sha256": "21c04fa1524188e1aedd71af86ede7f06c91a43a120125eeb20ca54affcf50fb",
+      "size_bytes": 1293
+    },
+    {
+      "path": "media-service/database/001_media.sql",
+      "sha256": "ad3f9a740b7da620aaaed2fae37600ec9fe0be8e74628f78b459c8214a11ca15",
+      "size_bytes": 903
+    },
+    {
+      "path": "media-service/public/index.php",
+      "sha256": "a6eaa2ee03c08486be4259333e8ad9677bacd01a376822fe49225ecaebea9a85",
+      "size_bytes": 240
+    },
+    {
+      "path": "media-service/src/MediaApi.php",
+      "sha256": "77560193aeb6c5e50a2bfa855fede9c05462b450f9bcd5d743a8eba5bc776191",
+      "size_bytes": 6732
+    },
+    {
+      "path": "monitoring/docker-compose.monitoring.yml",
+      "sha256": "4731d914f2f605737a505c5d813b3b54fb06fbd93dd521d1148f358d130fd3da",
+      "size_bytes": 2607
+    },
+    {
+      "path": "monitoring/grafana/dashboards/alibozar-platform.json",
+      "sha256": "85ec461241203a9ed0e5bf33abafee654d0e1669cc578049817149eb64362a70",
+      "size_bytes": 2579
+    },
+    {
+      "path": "monitoring/grafana/provisioning/dashboards/provider.yml",
+      "sha256": "4dc0755220ddc416e78fda5218461172e49eec64649043514a3f718f4a769cb4",
+      "size_bytes": 191
+    },
+    {
+      "path": "monitoring/grafana/provisioning/datasources/datasources.yml",
+      "sha256": "b3e71eca2995807591f0224471bc03f97fc298bcbdf04feb4dd1169f6f988298",
+      "size_bytes": 253
+    },
+    {
+      "path": "monitoring/loki/config.yml",
+      "sha256": "29320510ed8c5e008f477edd403519f3c9af523214ca1e078cc6c44c0d68cf2d",
+      "size_bytes": 479
+    },
+    {
+      "path": "monitoring/mysql/alibozar-mysql-tls.cnf",
+      "sha256": "84fb984945f8564a1ba5539add01b0bc4ce038b9586cbc1a0fc6c98c4050dbfa",
+      "size_bytes": 192
+    },
+    {
+      "path": "monitoring/prometheus/alerts.yml",
+      "sha256": "615e0ff0e1108032725fe5880102b5664ee27503e153d33f7afb2027144a42c7",
+      "size_bytes": 1035
+    },
+    {
+      "path": "monitoring/prometheus/prometheus.yml",
+      "sha256": "1ba1ecf78b73b1f103b6d812c5dd06c927b81af7df58f05209c21d64bd9a322b",
+      "size_bytes": 671
+    },
+    {
+      "path": "monitoring/promtail/config.yml",
+      "sha256": "258b6132067bc0a4202eb2f1c9ecaec5341f5a18b7e158e5b3457bec885b35f0",
+      "size_bytes": 410
+    },
+    {
+      "path": "monitoring/rabbitmq/rabbitmq-mtls.conf",
+      "sha256": "1aadde977c9d6abe577ae90b96c92fae96f265a1483a958be923e0307388e391",
+      "size_bytes": 437
+    },
+    {
+      "path": "mtls-frontends/conf.d/analytics-mtls.conf",
+      "sha256": "f1c06ae97baebc69a0af2241437efd09f82f86d7379d3a85a2917e407602382f",
+      "size_bytes": 765
+    },
+    {
+      "path": "mtls-frontends/conf.d/cart-mtls.conf",
+      "sha256": "8002a59260bc3b600a82c35b50a1187b876ac869dd17f27de413b326fda75267",
+      "size_bytes": 755
+    },
+    {
+      "path": "mtls-frontends/conf.d/catalog-mtls.conf",
+      "sha256": "42622cb8b64af94d24487f18373070f6b54477f565d53196b61b5559c0ffb4c3",
+      "size_bytes": 770
+    },
+    {
+      "path": "mtls-frontends/conf.d/checkout-mtls.conf",
+      "sha256": "6013c1b9ce09f711f4de663725da13c94a83f18feb247a812950d84509cf827c",
+      "size_bytes": 760
+    },
+    {
+      "path": "mtls-frontends/conf.d/customer-mtls.conf",
+      "sha256": "b397b829611cf543d84345d91e56f1787ce2ffe89f873a4ca3baf2c8afe1b984",
+      "size_bytes": 775
+    },
+    {
+      "path": "mtls-frontends/conf.d/fulfillment-mtls.conf",
+      "sha256": "1e4a10e7320f7f26f2ff60ec70f3dec981ed684ede2228ea4fcfbdc8b3bae109",
+      "size_bytes": 775
+    },
+    {
+      "path": "mtls-frontends/conf.d/identity-mtls.conf",
+      "sha256": "720a6740fd8bd4467ecf0bd346c3df84895d0323f9b4b924168398283aa36d6e",
+      "size_bytes": 760
+    },
+    {
+      "path": "mtls-frontends/conf.d/media-mtls.conf",
+      "sha256": "b85e98bc28a688a2ed5e285e17560001d92839d19f18b11a096ba7e123658490",
+      "size_bytes": 745
+    },
+    {
+      "path": "mtls-frontends/conf.d/notification-mtls.conf",
+      "sha256": "6c054bd26d20d8c09b47590769f6487f983a9964ce9545e824bef1c2c468006e",
+      "size_bytes": 780
+    },
+    {
+      "path": "mtls-frontends/conf.d/order-mtls.conf",
+      "sha256": "1aafc2b69bc6c37009dd5054b76df819456172b4811ec2e40970983c88ff4722",
+      "size_bytes": 760
+    },
+    {
+      "path": "mtls-frontends/conf.d/payment-mtls.conf",
+      "sha256": "f4ec04022b9e813de882ca376b185ad2103e5ff3b20eede3ce904c8f55ec4534",
+      "size_bytes": 755
+    },
+    {
+      "path": "mtls-frontends/conf.d/pricing-mtls.conf",
+      "sha256": "d14e58c54cb5f6d0d58a7833733ed4325445a747602f7f23da55fc19e76c896a",
+      "size_bytes": 770
+    },
+    {
+      "path": "mtls-frontends/conf.d/promotion-mtls.conf",
+      "sha256": "adde613d626be2b0d6b00f7839d3076f8f53090eff9b9e9c547ce1408bc5c080",
+      "size_bytes": 765
+    },
+    {
+      "path": "mtls-frontends/conf.d/returns-mtls.conf",
+      "sha256": "9ecd62ba86a9fbdb4352f00667ecb92057b50e9c7e68c9ab249e21d6e3d9bf2a",
+      "size_bytes": 755
+    },
+    {
+      "path": "mtls-frontends/conf.d/review-mtls.conf",
+      "sha256": "d3c205e9aa5fcdfae8d0cab4252d01191252068701b170af242a291e9c081024",
+      "size_bytes": 750
+    },
+    {
+      "path": "mtls-frontends/conf.d/saga-orchestrator-mtls.conf",
+      "sha256": "e46955dda595c95ea1d54b8909032fe812b7bb33452407ba5f81aed495f0301a",
+      "size_bytes": 805
+    },
+    {
+      "path": "mtls-frontends/conf.d/search-mtls.conf",
+      "sha256": "f664acb6d24ea265160f83c846e45514a0da8be169bbda5fb13b444cd7a7171e",
+      "size_bytes": 750
+    },
+    {
+      "path": "mtls-frontends/conf.d/seller-finance-mtls.conf",
+      "sha256": "57ba7d2b973141da5865e68ded8efdb2b786a015afc26b4f6593d94bd88f9b03",
+      "size_bytes": 790
+    },
+    {
+      "path": "mtls-frontends/conf.d/seller-mtls.conf",
+      "sha256": "5911e3e6feb645ac22cf3d592c93eefd1d17f44d1575f07fb36c69b28c648d1f",
+      "size_bytes": 750
+    },
+    {
+      "path": "mtls-frontends/conf.d/wms-mtls.conf",
+      "sha256": "5faad7cd40fc31c8aaabca3ffc64018c1d97d838cf4781d83f8f2b61e1fb74a1",
+      "size_bytes": 750
+    },
+    {
+      "path": "notification-service/Dockerfile",
+      "sha256": "73c530086213149d46c0d08212e3db7f56041a9976ecb12a75fd0635e329fe0c",
+      "size_bytes": 141
+    },
+    {
+      "path": "notification-service/README.md",
+      "sha256": "12656d9248ec22141df210d58f2c08a2add3b03ba22dd218ca1ef346964dbcdc",
+      "size_bytes": 1077
+    },
+    {
+      "path": "notification-service/database/001_notification.sql",
+      "sha256": "31f303f61b54eed5675baffc91c78f40b4576a7238eb2ff6e722d0afb25b30ff",
+      "size_bytes": 1479
+    },
+    {
+      "path": "notification-service/public/index.php",
+      "sha256": "cddf872263ca6e9eb57ba1ba25cad73ee1f9c659b4177eeb633a032a36202322",
+      "size_bytes": 254
+    },
+    {
+      "path": "notification-service/src/NotificationApi.php",
+      "sha256": "d023a5c323e777ef60e83001cd230f6db3bf6a434fae482c6eedb6977f84dff4",
+      "size_bytes": 5710
+    },
+    {
+      "path": "notification-service/src/Worker.php",
+      "sha256": "a8faea6860bdc2156ac17a545c9086bbfbd31daa4e658cc229c92c7be9b8360f",
+      "size_bytes": 1485
+    },
+    {
+      "path": "order-service/Dockerfile",
+      "sha256": "a4e25aeee3313a2ed7b0c55f0cc9a30c2d051e786ace4d570daf5a47c32daccf",
+      "size_bytes": 303
+    },
+    {
+      "path": "order-service/composer.json",
+      "sha256": "b6c6bcf28be86362e6aead944a46012cbaf8a82cad4fa69430d2459b390614d7",
+      "size_bytes": 284
+    },
+    {
+      "path": "order-service/database/000_create_database.sql",
+      "sha256": "38fbd33b6c782b035b4dec0209c712a9bccaca1e5bbdf3cc68fd0bf856dadee0",
+      "size_bytes": 97
+    },
+    {
+      "path": "order-service/database/001_orders.sql",
+      "sha256": "75c63ec3e11dcd5e0ffa4aa1fa1c0c5c6f2a5536eb8c50e74642b9a773a62437",
+      "size_bytes": 2119
+    },
+    {
+      "path": "order-service/database/migrations/002_outbox_reliability.sql",
+      "sha256": "80252497afb1fecf99c3f46441edbee15c98a4626d6dd25ec3451e1c30472a21",
+      "size_bytes": 399
+    },
+    {
+      "path": "order-service/database/migrations/004_checkout_totals.sql",
+      "sha256": "0f4aa4012ffac523c1cd3e33e67f7727d94a855cf856bfc8076ec0096221ea43",
+      "size_bytes": 223
+    },
+    {
+      "path": "order-service/database/migrations/005_multi_warehouse_routing.sql",
+      "sha256": "b1de8dfe340b8e60ec184f91b5ce104861188fda634144ddd6b5e2adece35baa",
+      "size_bytes": 210
+    },
+    {
+      "path": "order-service/docs/ORDER_LIFECYCLE.md",
+      "sha256": "94c4abd338708e5b169f33e4ba87b66e035ba02d4ad7f3071d1d859551f7caa4",
+      "size_bytes": 1387
+    },
+    {
+      "path": "order-service/public/index.php",
+      "sha256": "daebbff94231214a30c58d7932bb4b951f4fdde447a1caecf30f04ed36a3edd3",
+      "size_bytes": 287
+    },
+    {
+      "path": "order-service/src/AmqpConnection.php",
+      "sha256": "cb862f856b5769dbd7df441a600d3399742fab88e3bbb7ad8fbf276356090f85",
+      "size_bytes": 1941
+    },
+    {
+      "path": "order-service/src/Database.php",
+      "sha256": "e78fd82a76f69f793dd30b96154b39f48958f60e2a853d1b7b7eaeed15646b7b",
+      "size_bytes": 1911
+    },
+    {
+      "path": "order-service/src/EventConsumer.php",
+      "sha256": "837e1a3e76549090341deb43220936a50aa91b9fe3fa52dd0f0496349919fbe1",
+      "size_bytes": 3451
+    },
+    {
+      "path": "order-service/src/Http.php",
+      "sha256": "55e831f1c74ab7472d4f48f83616e7e8381c756edf52d4b57816dc7d25e270a4",
+      "size_bytes": 2684
+    },
+    {
+      "path": "order-service/src/InternalServiceAuth.php",
+      "sha256": "878b4ca871b0f19140c2a6b98e41fb9dab650c00775f2640310acc332b3bed8a",
+      "size_bytes": 2564
+    },
+    {
+      "path": "order-service/src/OrderService.php",
+      "sha256": "ac8228ad6629df92aee9477bf3741f4af971b606d6dfa9768ef266cf540da1d5",
+      "size_bytes": 8772
+    },
+    {
+      "path": "order-service/src/OutboxPublisher.php",
+      "sha256": "2d8b9b0ad83ed089b5d2f294aa4b8f902c474e85cfb983b69cec9a30eb0d5368",
+      "size_bytes": 3369
+    },
+    {
+      "path": "order-service/src/PublishOutbox.php",
+      "sha256": "450853ece97359710453e50fb594656734e90394f3aab79f750d686c8ca0ba47",
+      "size_bytes": 315
+    },
+    {
+      "path": "order-service/tests/PHASE6_ACCEPTANCE.md",
+      "sha256": "a82e8f1b8e8f84a4b11c00e15c1828ad1e66f5302254e5843de62ab2f2f75315",
+      "size_bytes": 1598
+    },
+    {
+      "path": "payment-service/Dockerfile",
+      "sha256": "742203e842001c956500ee558688d0a31ef479f958114c31b8cef7cdc6abe4c8",
+      "size_bytes": 302
+    },
+    {
+      "path": "payment-service/composer.json",
+      "sha256": "188301bbc25e741cdc71a5e7caf210c0905eb6c5a053b5192dbf38e29cea1c38",
+      "size_bytes": 279
+    },
+    {
+      "path": "payment-service/database/000_create_database.sql",
+      "sha256": "20ef898db36321186818f8b7d949fc3dac854aeb534845e3691b48860d590edc",
+      "size_bytes": 99
+    },
+    {
+      "path": "payment-service/database/001_payments.sql",
+      "sha256": "3df2e19098d357ea302a027348e56064275093c6f8ac4c1d2232599bf50d75b7",
+      "size_bytes": 1898
+    },
+    {
+      "path": "payment-service/database/003_refunds.sql",
+      "sha256": "3dbea28e71118b9e5f09287d74d1f6b6b2b5811bf99177df4119ee03b15192e2",
+      "size_bytes": 961
+    },
+    {
+      "path": "payment-service/database/migrations/002_outbox_reliability.sql",
+      "sha256": "f24c104d037a5bb93136b48b718fdafe0370d99c30447297091ce2737ad7e9f8",
+      "size_bytes": 405
+    },
+    {
+      "path": "payment-service/docs/PAYMENT_LIFECYCLE.md",
+      "sha256": "5f5ca6f743f25129c94776b2b910d70144427d3e9b2219ffaba33f0c2a5d902d",
+      "size_bytes": 1124
+    },
+    {
+      "path": "payment-service/public/index.php",
+      "sha256": "e0c8bbb7fe863f48632b5f5690728b3e73eb2d60cd1c3345a365962c6c30a942",
+      "size_bytes": 240
+    },
+    {
+      "path": "payment-service/src/AmqpConnection.php",
+      "sha256": "872e4012c940042148050739f295cc3fa5d40be2f25c57a7e9a84fd57300850a",
+      "size_bytes": 1943
+    },
+    {
+      "path": "payment-service/src/Database.php",
+      "sha256": "de5429c2433c0091c64a1a44676ae1feab69f7a8c94f71c59270130f90916272",
+      "size_bytes": 1935
+    },
+    {
+      "path": "payment-service/src/FinalizeRefund.php",
+      "sha256": "d2e21230012efc73ef4d2d1d18272a4de34dfbc1156774f63789ebbe7f0d78d3",
+      "size_bytes": 2311
+    },
+    {
+      "path": "payment-service/src/Http.php",
+      "sha256": "c713fb981e7c3bd6b6f88a2a6d9cf8f61f020d3e5e37bac4fb0a1daab8fdd022",
+      "size_bytes": 1496
+    },
+    {
+      "path": "payment-service/src/OutboxPublisher.php",
+      "sha256": "62d6168d05b047aea4421f10259d76d58be18b5ba5273874566f2d174bfe0dc4",
+      "size_bytes": 3383
+    },
+    {
+      "path": "payment-service/src/PaymentService.php",
+      "sha256": "5124c4db61b0738924b4c0c73510c0bee43e4ec6efa7166aba1f1e90dd760654",
+      "size_bytes": 6321
+    },
+    {
+      "path": "payment-service/src/PublishOutbox.php",
+      "sha256": "1cab5e2f5102edef7b97cf0bed9a6dd0ed2c85e54501de86a93537d7378c3cbb",
+      "size_bytes": 319
+    },
+    {
+      "path": "payment-service/src/RefundCommandConsumer.php",
+      "sha256": "0013ef9301eca15e3a393bafed945e325678ebd7c542792962cca1c7f2745e37",
+      "size_bytes": 3283
+    },
+    {
+      "path": "payment-service/tests/PHASE7_ACCEPTANCE.md",
+      "sha256": "cae4818d6a606bc4a0bb526ae516e98643bd5d852f6b3170433d8d1e125808e2",
+      "size_bytes": 1237
+    },
+    {
+      "path": "pricing-service/Dockerfile",
+      "sha256": "e397519733ae959ea55591e7e7ea4b5815f0801921a4fe5d3f4ea85b601e03ea",
+      "size_bytes": 104
+    },
+    {
+      "path": "pricing-service/composer.json",
+      "sha256": "089540545060b84d6dadbbad0440e8445de7334088281070ce36181fff241059",
+      "size_bytes": 200
+    },
+    {
+      "path": "pricing-service/database/001_pricing.sql",
+      "sha256": "ad34ace7d71eb762ac0d37a34e84c94ed397ac1454674371ec8cdd968f37fc6b",
+      "size_bytes": 2507
+    },
+    {
+      "path": "pricing-service/docs/PRICING_CONTRACT.md",
+      "sha256": "2283eb2e3423f0f0d8bbd60141aebc82704fa576603e0a9e607148f2b2b239c5",
+      "size_bytes": 1380
+    },
+    {
+      "path": "pricing-service/public/index.php",
+      "sha256": "4d4e196ea683d47cb5a65e39942485af4f89323956b83dcb2041e7e3d316498e",
+      "size_bytes": 432
+    },
+    {
+      "path": "pricing-service/src/Database.php",
+      "sha256": "e4ab481c3dc13e62d6bd9e95712dac6a7aba9b854cb6c9be1fa02333d7a92545",
+      "size_bytes": 1945
+    },
+    {
+      "path": "pricing-service/src/Http.php",
+      "sha256": "cbbf87eef37d31b7cd936f1f337c1a14468a5f947b1eb34f6b959ce3d27b7890",
+      "size_bytes": 1602
+    },
+    {
+      "path": "pricing-service/src/PricingRepository.php",
+      "sha256": "a2e332957d1dff6a31eb802823574ff85611d871c018f536c3c63168e58790f9",
+      "size_bytes": 5085
+    },
+    {
+      "path": "pricing-service/tests/PHASE12_ACCEPTANCE.md",
+      "sha256": "6459227ae8428b180d26b734366332be7958a75f0b7d2a78de8156d2bede484f",
+      "size_bytes": 583
+    },
+    {
+      "path": "promotion-service/Dockerfile",
+      "sha256": "74d8ced7309e5b083e3652ef1c694a3329c4430a56c5d96afdb31dac70fd5acb",
+      "size_bytes": 141
+    },
+    {
+      "path": "promotion-service/database/001_promotion.sql",
+      "sha256": "e29e0eab0c22bd992f89da8c50c75a12e8def3e1ce21936edde3fb97e263c90f",
+      "size_bytes": 2179
+    },
+    {
+      "path": "promotion-service/public/index.php",
+      "sha256": "95157f1ff8372abb693e269755b13990236dbe388073892a1285b33dd45c3243",
+      "size_bytes": 2142
+    },
+    {
+      "path": "promotion-service/src/PromotionService.php",
+      "sha256": "d65f1f43f48e72a2ede7ef2a503f27a7cfa9ccd50c4e7b71d378d6b86dec0b5f",
+      "size_bytes": 9650
+    },
+    {
+      "path": "public/index.php",
+      "sha256": "83ed8619dd1732e161767ece463814dd1acfe44eb7a3eff795e8b3cf2c6d52b6",
+      "size_bytes": 668
+    },
+    {
+      "path": "returns-service/Dockerfile",
+      "sha256": "eb56de7319aab4fffc1e49d05f1c1b08d4255759eb6c702c7b8eb11a69cd68f0",
+      "size_bytes": 141
+    },
+    {
+      "path": "returns-service/database/001_returns.sql",
+      "sha256": "7eab7dd3935f9dd1785a207da8c34109778bedbc10ef2a0ab14179277481675a",
+      "size_bytes": 2324
+    },
+    {
+      "path": "returns-service/public/index.php",
+      "sha256": "d5a1cc340aa1727cef32fb5fe05939f882472298a8bc28d9b55de2db6e1d4f14",
+      "size_bytes": 2138
+    },
+    {
+      "path": "returns-service/src/ReturnsService.php",
+      "sha256": "e083e22a2e950091fbeac1a8ee61886e616273593e70195fa86d0ab6fc93a458",
+      "size_bytes": 9603
+    },
+    {
+      "path": "review-service/Dockerfile",
+      "sha256": "4b9866354caf7952111f96760aab26da377dfdca0bcf57c02aded048e46cd6dc",
+      "size_bytes": 141
+    },
+    {
+      "path": "review-service/database/001_review.sql",
+      "sha256": "37af2d3f5f7a87df0e33fcfac067f000aaef36506a19a2e61aaa2432e4cb76f7",
+      "size_bytes": 1783
+    },
+    {
+      "path": "review-service/public/index.php",
+      "sha256": "18172e551eb5c4196602a6a8bab2aeb722ecae431df69a767ff4faa80eef4508",
+      "size_bytes": 2043
+    },
+    {
+      "path": "review-service/src/ReviewService.php",
+      "sha256": "b2ece4947835d1e418a07c49f6d3234647f5570e625cbacdadc2d2181617f81b",
+      "size_bytes": 6107
+    },
+    {
+      "path": "saga-orchestrator/Dockerfile",
+      "sha256": "1c9add300ec08d3da557b5aadb67b0142cfccc8a9808b293bbab066494b7d071",
+      "size_bytes": 302
+    },
+    {
+      "path": "saga-orchestrator/composer.json",
+      "sha256": "1b7453fb06fa3ff120d49816413de8f6e2214b5ac1159a4f2a1cfa9ea36fcebf",
+      "size_bytes": 299
+    },
+    {
+      "path": "saga-orchestrator/database/000_create_database.sql",
+      "sha256": "d1394ed5cab37558620033135ee052f0080fbb1d4eb4ccf700a51bab8550d409",
+      "size_bytes": 96
+    },
+    {
+      "path": "saga-orchestrator/database/001_saga.sql",
+      "sha256": "80a735d56491d59110cb7c97922e449a3e5877c58144a3171393e88dd5274793",
+      "size_bytes": 1468
+    },
+    {
+      "path": "saga-orchestrator/database/migrations/002_outbox_reliability.sql",
+      "sha256": "be046d0641cfc3ac1a60e6aed6434a5d76d8afa40b335e50da667aef6c37ba1b",
+      "size_bytes": 401
+    },
+    {
+      "path": "saga-orchestrator/database/migrations/003_multi_reservation_ids.sql",
+      "sha256": "bfad6246f4dc57fbc389cc6a3a84901163aee1304e191c1025618fbbc057abcc",
+      "size_bytes": 145
+    },
+    {
+      "path": "saga-orchestrator/docs/SAGA_FLOW.md",
+      "sha256": "1e44b8183c9405d0b64d791916f8a55f6f933367f8cfbf069dee39880c2ae1a8",
+      "size_bytes": 1708
+    },
+    {
+      "path": "saga-orchestrator/public/index.php",
+      "sha256": "9df93c278ec7dc5c2cb039fd17c595f0b335cb946bc69e4ac879872adb6d9edb",
+      "size_bytes": 711
+    },
+    {
+      "path": "saga-orchestrator/src/AmqpConnection.php",
+      "sha256": "5e7e8185fabee2a2564cb5ea857e1b65640cd0d4111d577cf92d4daccbf3a877",
+      "size_bytes": 1940
+    },
+    {
+      "path": "saga-orchestrator/src/Database.php",
+      "sha256": "c99ae8c0a920ce14fdeaf4bb3e09886958b67089a11361b3913fc0b6b374215d",
+      "size_bytes": 1899
+    },
+    {
+      "path": "saga-orchestrator/src/EventConsumer.php",
+      "sha256": "0abd3a01201b85d5a64ca6e6c4d6cf663c82791de2bad09f958d4821def92c83",
+      "size_bytes": 1423
+    },
+    {
+      "path": "saga-orchestrator/src/OutboxPublisher.php",
+      "sha256": "b7b94367b3b12110d75f801d84d67c90cb3d18ae08fada678aa1b053e783c5f7",
+      "size_bytes": 3362
+    },
+    {
+      "path": "saga-orchestrator/src/PublishOutbox.php",
+      "sha256": "cb022a4daa724e6b57b7c8f2100d778cdc2b7f2e5cb8b82f90818b4396add28d",
+      "size_bytes": 313
+    },
+    {
+      "path": "saga-orchestrator/src/RecoveryWorker.php",
+      "sha256": "f0ba37473595452ae934a5c28bdf87d131395f2273b4a504de2c91881b3b94fc",
+      "size_bytes": 616
+    },
+    {
+      "path": "saga-orchestrator/src/SagaOrchestrator.php",
+      "sha256": "a6ff9ace8b2b5cff2dc6db736ac53aa7643c3b8e8572b8b6417e31ba363323ac",
+      "size_bytes": 14911
+    },
+    {
+      "path": "saga-orchestrator/src/StatusApi.php",
+      "sha256": "9595889ec4bf771b62442325958b6d80086b348cf6100ce0e5f72b961ab0ff80",
+      "size_bytes": 566
+    },
+    {
+      "path": "saga-orchestrator/tests/PHASE8_ACCEPTANCE.md",
+      "sha256": "ca4a35a9c418b48a1821d7757600c92501b7a1bcc7f9c527e5dd661fe29114b8",
+      "size_bytes": 1426
+    },
+    {
+      "path": "scripts/backup-db.sh",
+      "sha256": "b0e5d94e3b1915fd2c20ca6bea8486dc4f11383a7f54663c56ca57375ada51fc",
+      "size_bytes": 1436
+    },
+    {
+      "path": "scripts/issue-mtls-frontend-certs.sh",
+      "sha256": "27d56974ab05d3463e33de0f3180b5e35526d168d8606c126d0935ce99ba91ad",
+      "size_bytes": 1026
+    },
+    {
+      "path": "scripts/issue-mysql-mtls-certs.sh",
+      "sha256": "6048dc293fab2ebba7cc43c5d52b8fb5dfe75c629ef2a25cddadc562999784a6",
+      "size_bytes": 716
+    },
+    {
+      "path": "scripts/issue-rabbitmq-mtls-certs.sh",
+      "sha256": "fa3d18e66309e3252e44c4cc229fdf42e5b88c4cd2b78b38ab333337267be666",
+      "size_bytes": 651
+    },
+    {
+      "path": "scripts/migrate.php",
+      "sha256": "f80c57edfb5ac3df53e75bbe0fb38c7f5080c4da5a619952d6da11b6db01d03c",
+      "size_bytes": 4673
+    },
+    {
+      "path": "scripts/mtls-pki.sh",
+      "sha256": "65a0d464f4805b4d31002ba06855f4b21961df9a1afe5478cac275c7efb7d66e",
+      "size_bytes": 5677
+    },
+    {
+      "path": "scripts/phase33-qa.sh",
+      "sha256": "34f35dcf028864944788545ddf86b951ef82078017f9fbafd1c9cd23a9f2564a",
+      "size_bytes": 1178
+    },
+    {
+      "path": "scripts/preflight.sh",
+      "sha256": "3645fd9663a8964432f6ef4dba59c22563cea8a74b148c1efc019b9375d23493",
+      "size_bytes": 637
+    },
+    {
+      "path": "scripts/provision-db-identities.sh",
+      "sha256": "6422ba0170a7cf315ff4550b9be7ed9dceb3e9230a79cee904e78f4aef307540",
+      "size_bytes": 1834
+    },
+    {
+      "path": "scripts/qa-run.sh",
+      "sha256": "f73707e9e57b1736a27e44f2b246e5395eb5773a3222b7d921f211f7e276c700",
+      "size_bytes": 4884
+    },
+    {
+      "path": "scripts/restore-db.sh",
+      "sha256": "6bfe4afa795bc4cd6bfa0acdaa186bf08ca5d10cb85705b26f938562170125d1",
+      "size_bytes": 1001
+    },
+    {
+      "path": "scripts/smoke-test.sh",
+      "sha256": "c5a21a631f23eada0a87baf1b912e2f003be51b6160e3950e65158b3ff27011a",
+      "size_bytes": 678
+    },
+    {
+      "path": "scripts/test-catalog-inventory-warehouse.sh",
+      "sha256": "d94043dd820e23f15720792fc26f4aeacdaa5daab125c9b370a3b66f26572c82",
+      "size_bytes": 773
+    },
+    {
+      "path": "scripts/test-catalog-multi-warehouse-routing.sh",
+      "sha256": "0777fa6ec501d0a38f482b7fbde460547894b2538f72c21cf42b9ca771de0906",
+      "size_bytes": 1115
+    },
+    {
+      "path": "scripts/test-checkout-address-shipping-quote.sh",
+      "sha256": "049ba1b020fe0b035b74b472f65ebb07345d2e40fd079a9b30b29694a5eaed1d",
+      "size_bytes": 1109
+    },
+    {
+      "path": "scripts/test-checkout-order-saga-integration.sh",
+      "sha256": "a5b553c3dc4ed35acf3bf4cd94dcf63c8385cc11a41cffa0612363a8654cbd42",
+      "size_bytes": 1017
+    },
+    {
+      "path": "scripts/test-customer-address-delivery-quote.sh",
+      "sha256": "cad1f55f6aecbab44ac2bb5ab0bd41190ef3e60f00d399ca31e05be868ed4a93",
+      "size_bytes": 958
+    },
+    {
+      "path": "scripts/test-event-contracts.sh",
+      "sha256": "9d8d8e57fc7065ea1bc9bd47de6d5958785ce8c2f12d8e71ed767e83fef3411b",
+      "size_bytes": 373
+    },
+    {
+      "path": "scripts/test-fulfillment-shipping-integration.sh",
+      "sha256": "d4f9d1f4bbb913617eadc9328b5b86b6d4b74364be08899433ff7cc5f5a21dde",
+      "size_bytes": 1287
+    },
+    {
+      "path": "scripts/test-multi-warehouse-allocation.sh",
+      "sha256": "0bbf11aaa94156287fa044b2361cd63e186b753792f31839c6c3f56a91dbaed8",
+      "size_bytes": 931
+    },
+    {
+      "path": "scripts/test-order-saga-lifecycle.sh",
+      "sha256": "b50d61ef5e74412b5f86e420412cfbf1f8f839ac3904c14ea3c1be2e8ded9bf2",
+      "size_bytes": 829
+    },
+    {
+      "path": "scripts/test-outbox-reliability.sh",
+      "sha256": "bdac132846cda5198b7c9d340e9739bddf4c5ddf84771b3cd09e36c9f627d1b2",
+      "size_bytes": 826
+    },
+    {
+      "path": "scripts/test-phase46-security-integration.sh",
+      "sha256": "cbf97b36e3f609d43c13ea89549551235beb1fb57f8e5979486262a3bd99a0af",
+      "size_bytes": 1016
+    },
+    {
+      "path": "scripts/test-phase47-migrations.sh",
+      "sha256": "af6e7d33e8369ba73b3fd9839417c787be14290f7336839eaa81a3c5a09feb49",
+      "size_bytes": 885
+    },
+    {
+      "path": "scripts/test-phase48-backup-restore.sh",
+      "sha256": "2a88e9267667d233beca85f84223f2848ff2528c1536c95cd83e60f9a316d910",
+      "size_bytes": 1102
+    },
+    {
+      "path": "scripts/test-phase49-monitoring.sh",
+      "sha256": "bd9e4e5209b73325f736ecc274e72d8978ce24c6eb4bb1268f843661c2c03a1f",
+      "size_bytes": 1487
+    },
+    {
+      "path": "scripts/test-phase50-auth-security.sh",
+      "sha256": "c69ba00b2d4eedb6488adc4d980a22677cea6a8fabd189bb73a4b039df654fcb",
+      "size_bytes": 132
+    },
+    {
+      "path": "scripts/test-phase51-service-auth.sh",
+      "sha256": "c94d6a4e86abd80ad3d1897b2a18bf71c4d05ee4bb9ddc61dca13319ba92c868",
+      "size_bytes": 3654
+    },
+    {
+      "path": "scripts/test-phase52-replay-integrity.sh",
+      "sha256": "f59d437dfd601bbe519a1330c745bceca84dbe2d6a1a408f22354014afb40cbf",
+      "size_bytes": 1947
+    },
+    {
+      "path": "scripts/test-phase53-network-security.sh",
+      "sha256": "2289bbcb646697aa716d1ed0100b38134e3d43628ca9b25381e4e0cc6aa746a9",
+      "size_bytes": 1551
+    },
+    {
+      "path": "scripts/test-phase54-mtls-pki.sh",
+      "sha256": "232cef380aacecae125e8ca1f5c343343f9dcc842faa836bf3fdde7fb9081ae1",
+      "size_bytes": 1953
+    },
+    {
+      "path": "scripts/test-phase55-mtls-gateway.sh",
+      "sha256": "8a59e9a4184e62a109f95bd9b8329e412fa96db04cb1066e368f2acbae078560",
+      "size_bytes": 650
+    },
+    {
+      "path": "scripts/test-phase56-upstream-mtls.sh",
+      "sha256": "4943c1edb5f12c2728eb02962a2e076c5e95fec00f1d3951b45957a57324a12c",
+      "size_bytes": 561
+    },
+    {
+      "path": "scripts/test-phase57-nginx-mtls-handshake.sh",
+      "sha256": "e5da12720608cd491d29c7d436321cc2e68d3e0dd1cbf90830eb7ab1e4489a93",
+      "size_bytes": 2387
+    },
+    {
+      "path": "scripts/test-phase57-php-mtls-frontends.sh",
+      "sha256": "e53809833c7bbf71a0e638c16c28ee76b1e7813a1bd9f6147ade0a7c06cfb611",
+      "size_bytes": 1448
+    },
+    {
+      "path": "scripts/test-phase58-checkout-service-mtls.sh",
+      "sha256": "a01ca4bc24fb3227168f80dd0f238efea7fc167180b132f48c75e5053d4fceff",
+      "size_bytes": 2032
+    },
+    {
+      "path": "scripts/test-phase59-rabbitmq-mtls.sh",
+      "sha256": "d7c10a5ecd7dca60e76a3657edd837ebc11f52a2a09f7823891f6aa736d8f762",
+      "size_bytes": 2336
+    },
+    {
+      "path": "scripts/test-phase60-mysql-mtls.sh",
+      "sha256": "89e8893ec87d92bb06d490d7d19dd2a4fe3e362ba77cb485c60b66d02e28cc90",
+      "size_bytes": 3044
+    },
+    {
+      "path": "scripts/test-phase61-db-identities.sh",
+      "sha256": "48ade01fdabd34c7b230fc7ec4b7f95386a4129915b9d1c2e407f00bfbddfe09",
+      "size_bytes": 1795
+    },
+    {
+      "path": "scripts/test-saga-recovery.sh",
+      "sha256": "4712da51e3a387d7104d8cea72f9119551b6c47bca824085e956461c935100c3",
+      "size_bytes": 681
+    },
+    {
+      "path": "scripts/test-split-shipment-management.sh",
+      "sha256": "ad9a907383c1dcf87b849e225b3a5bb96c4d494240548eedba28101a1f21acf1",
+      "size_bytes": 1301
+    },
+    {
+      "path": "scripts/test-warehouse-picking-packing.sh",
+      "sha256": "72aaecb08cb63a2d8f4393674d0163b24ae85fd1d4249a1d55266c850a370ec0",
+      "size_bytes": 1219
+    },
+    {
+      "path": "scripts/test-warehouse-staff-dashboard.sh",
+      "sha256": "8d08c77d70f72c0097e519e08b1837c2756f71591b942c90df47e4f77dbf8b55",
+      "size_bytes": 935
+    },
+    {
+      "path": "scripts/test-wms-command-reliability.sh",
+      "sha256": "3008e3252f296c6270cdb3a8a2717e176a6f622f7ec9fb736bf39017f257b80d",
+      "size_bytes": 742
+    },
+    {
+      "path": "scripts/validate-event.php",
+      "sha256": "209c67407fab6e858a90f614ad9bd1ebfc3172570a047e4e0739c43b1c9524ad",
+      "size_bytes": 1705
+    },
+    {
+      "path": "scripts/verify-backup.sh",
+      "sha256": "34f14fb554ee2de2c965c05bb2c0a4a821a74a799cfdb76f5e2e92f281020798",
+      "size_bytes": 454
+    },
+    {
+      "path": "search-service/Dockerfile",
+      "sha256": "703f418586be4393a9a7a61ec28e4c37a033f645b27ffe8c2b8260bce0472094",
+      "size_bytes": 104
+    },
+    {
+      "path": "search-service/composer.json",
+      "sha256": "79e332a7c04306cb50b0d4d9002ad9bda4513beac87ad1ff9157886ed657d1fc",
+      "size_bytes": 173
+    },
+    {
+      "path": "search-service/database/001_search.sql",
+      "sha256": "48f736ede61c4303daf9e960988aff1934d58a017deb2dd5bb0e2c6672251935",
+      "size_bytes": 602
+    },
+    {
+      "path": "search-service/docs/SEARCH_CONTRACT.md",
+      "sha256": "dfd780afe9c6ce97568f0ad8465c13b54a9cc4c829a08b6d71cff32a4d6fbd69",
+      "size_bytes": 1316
+    },
+    {
+      "path": "search-service/public/index.php",
+      "sha256": "71f45b205540f5326c834017f3638639e4edc3405a65cc2fc9dc8fb20703487d",
+      "size_bytes": 341
+    },
+    {
+      "path": "search-service/src/Database.php",
+      "sha256": "fccbb861ffa13b629356364ef65cafb307ce9f4b6123b732a52a1e6af3e54b76",
+      "size_bytes": 1934
+    },
+    {
+      "path": "search-service/src/EventConsumer.php",
+      "sha256": "aabbecec15106c7f961502560d137d98a3896147a4e5d84fbe2d27ac81813ee7",
+      "size_bytes": 1711
+    },
+    {
+      "path": "search-service/src/Http.php",
+      "sha256": "512a08ebb63d3556b0b6968866989b531a1ea0c2d9405c84ac97780b3e619ba1",
+      "size_bytes": 827
+    },
+    {
+      "path": "search-service/src/OpenSearchClient.php",
+      "sha256": "de759a55182dfec1b48c66af4bb46c0a1bc6fa27deef27ae8e2b169dc2699082",
+      "size_bytes": 3330
+    },
+    {
+      "path": "search-service/tests/PHASE11_ACCEPTANCE.md",
+      "sha256": "1a8d6d82a7796f0bba68477a8f46fd8d9f83643c65f737a18e3f5ee2f9a49079",
+      "size_bytes": 537
+    },
+    {
+      "path": "seller-finance-service/README.md",
+      "sha256": "84e90e6c45766f020b3fbcabc411eab6765e7a43c69f72b87560271d880055b7",
+      "size_bytes": 3106
+    },
+    {
+      "path": "seller-finance-service/database.sql",
+      "sha256": "741f0da6b66cca17a3426cae4b13a8aaaca1e713c38b32c9db1385887dc97e49",
+      "size_bytes": 2799
+    },
+    {
+      "path": "seller-finance-service/public/index.php",
+      "sha256": "4b535a9979ebc71552f1a610fb93ba190f8e180635d9674244fad9a650a73047",
+      "size_bytes": 2395
+    },
+    {
+      "path": "seller-finance-service/src/FinanceService.php",
+      "sha256": "0bf6480ed611ff8d93e1775f33e4c67699d8206d42cd890f3fc7fb341ef1ebf5",
+      "size_bytes": 10221
+    },
+    {
+      "path": "seller-service/Dockerfile",
+      "sha256": "4941787e8f14fee670fcd9fc6feba8fd1d89e2b55c9404e85d8cf127c2da607b",
+      "size_bytes": 141
+    },
+    {
+      "path": "seller-service/README.md",
+      "sha256": "75094b2b0b645ce4bf1cb3ea384ce9ad7db1aa12f910a1a4dcd16731f29f725f",
+      "size_bytes": 3042
+    },
+    {
+      "path": "seller-service/database/001_seller.sql",
+      "sha256": "d234c9f282b3ea19d6f7fea05f6e13583e6f23d338a90b8e7c8e7b8270ea161e",
+      "size_bytes": 1553
+    },
+    {
+      "path": "seller-service/public/index.php",
+      "sha256": "e3a5c2815648c2f2364846563d30bba85d84a3513a77993d3e24850aa9af5ce5",
+      "size_bytes": 2065
+    },
+    {
+      "path": "seller-service/src/SellerService.php",
+      "sha256": "97035ca4ad68243eb1c3ebad2d31a227a8191fcff8d8a0cc54c4df6aa7b8c77e",
+      "size_bytes": 7882
+    },
+    {
+      "path": "shipping-service/Dockerfile",
+      "sha256": "4602c4d91311e6b3da200577980366874ea1b04b35a2fed66f99bfeb9c9e86e9",
+      "size_bytes": 306
+    },
+    {
+      "path": "shipping-service/composer.json",
+      "sha256": "ba55549c0afe418478358649500994debfd8650677d4d01a8074c6ac2b244bc6",
+      "size_bytes": 194
+    },
+    {
+      "path": "shipping-service/database/001_shipping.sql",
+      "sha256": "3a3267bba41bbe4560d684bbdc84c4999832ffb4462aebae134013979637f452",
+      "size_bytes": 3215
+    },
+    {
+      "path": "shipping-service/database/migrations/002_fulfillment_event_inbox.sql",
+      "sha256": "c178bdc8ecbb67c46de0e9c779810fe760509e00e4fd893686923066d3536f26",
+      "size_bytes": 585
+    },
+    {
+      "path": "shipping-service/database/migrations/003_split_shipment_jobs.sql",
+      "sha256": "ed5fb632bb5f411f40a5dfa95c2b79162004a939dd6320fb790b40f026e555a9",
+      "size_bytes": 1015
+    },
+    {
+      "path": "shipping-service/docs/PHASE25.md",
+      "sha256": "af716b9472fee51f7cbdd26a2d8d7817046bbfbc3d740a1a7bfd17ef77629bf3",
+      "size_bytes": 1679
+    },
+    {
+      "path": "shipping-service/public/index.php",
+      "sha256": "37902b0ae1849f45f694e141fac69f860fa3214fef6988ec79808ee24b89977a",
+      "size_bytes": 1695
+    },
+    {
+      "path": "shipping-service/src/FulfillmentEventConsumer.php",
+      "sha256": "80ae1f8ff58941cf257bacae3808aa5b33209ce5cc6741862e5a9825c12bf572",
+      "size_bytes": 6943
+    },
+    {
+      "path": "shipping-service/src/ShippingService.php",
+      "sha256": "fc4f7c26b837e76781eb0f3b544f2556640bcd4625d475567f61a92d0c15a8a3",
+      "size_bytes": 9414
+    },
+    {
+      "path": "src/Database.php",
+      "sha256": "6f2eee8cccba21582569f8d0cc560fee87132ef18991542103d64ff618657e9a",
+      "size_bytes": 1887
+    },
+    {
+      "path": "src/EventConsumer.php",
+      "sha256": "a88c5e781ccfe98737eac6d07073da4d4172bc5af6e05159e43857c6bd2ffc69",
+      "size_bytes": 7403
+    },
+    {
+      "path": "src/ExpireReservations.php",
+      "sha256": "87f70cb91c2e50d4b3ef9d9d76bceabe5cfe6b59a65251e1f3969fba80f7d2e4",
+      "size_bytes": 367
+    },
+    {
+      "path": "src/Http.php",
+      "sha256": "9562cf2016d2bbbe08761ec55dea7a648b226bbb8360b10543aa14f126d43a18",
+      "size_bytes": 4628
+    },
+    {
+      "path": "src/InternalServiceAuth.php",
+      "sha256": "878b4ca871b0f19140c2a6b98e41fb9dab650c00775f2640310acc332b3bed8a",
+      "size_bytes": 2564
+    },
+    {
+      "path": "src/OutboxPublisher.php",
+      "sha256": "5458508e105ef21bfe4f3c869312cc114b1916838d565c002d91f14aecf6a654",
+      "size_bytes": 2830
+    },
+    {
+      "path": "src/PublishOutbox.php",
+      "sha256": "c2d3b4e2c5f758b18ad41c566548f1775c033ad45cb12045ef400680b8e458b5",
+      "size_bytes": 307
+    },
+    {
+      "path": "src/ReservationService.php",
+      "sha256": "b454cbc445018dffafef333bc1d0482e59493dc21ad4c5c2776abf035ddb1d71",
+      "size_bytes": 16352
+    },
+    {
+      "path": "tests/PHASE4_ACCEPTANCE.md",
+      "sha256": "0fc989ca822b5b21849e76137aa7c281923f1d2375279a7dc0f9f5ef506e56d1",
+      "size_bytes": 1769
+    },
+    {
+      "path": "tests/PHASE5_ACCEPTANCE.md",
+      "sha256": "6aa03ef3f90a8c287f33ed624e26a5a7f9bb652567599898bef9ff2070de7233",
+      "size_bytes": 1154
+    },
+    {
+      "path": "tests/event-fixtures.invalid.json",
+      "sha256": "c870ebed324553a7462756f038055679f72c38fd539cc838b15f3bdbedb4d918",
+      "size_bytes": 113
+    },
+    {
+      "path": "tests/event-fixtures.valid.json",
+      "sha256": "48830014da5e177b413fcba1663853725869538d91d79ff5f61842dbc5bbeaa4",
+      "size_bytes": 367
+    }
+  ]
+}

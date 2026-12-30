@@ -1,0 +1,7 @@
+{
+  "name": "alibozar/catalog-service",
+  "description": "ALIBOZAR product catalog microservice foundation",
+  "type": "project",
+  "require": {"php": ">=8.2", "php-amqplib/php-amqplib": "^3.7"},
+  "autoload": {"psr-4": {"Alibozar\\Catalog\\": "src/"}}
+}

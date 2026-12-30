@@ -1,0 +1,63 @@
+# Opt-in least-privilege DB account overlay. Provision accounts first with
+# scripts/provision-db-identities.sh. Passwords are supplied via environment.
+services:
+  wms-api:
+    environment: &wms-db
+      WMS_DB_USER: alibozar_wms_app
+      WMS_DB_PASSWORD: ${DB_PASSWORD_WMS:?Set DB_PASSWORD_WMS}
+  outbox-publisher:
+    environment: *wms-db
+  integration-consumer:
+    environment: *wms-db
+  order-api:
+    environment: &order-db
+      ORDER_DB_USER: alibozar_order_app
+      ORDER_DB_PASSWORD: ${DB_PASSWORD_ORDER:?Set DB_PASSWORD_ORDER}
+  order-outbox-publisher:
+    environment: *order-db
+  order-lifecycle-consumer:
+    environment: *order-db
+  payment-api:
+    environment: &payment-db
+      PAYMENT_DB_USER: alibozar_payment_app
+      PAYMENT_DB_PASSWORD: ${DB_PASSWORD_PAYMENT:?Set DB_PASSWORD_PAYMENT}
+  payment-outbox-publisher:
+    environment: *payment-db
+  payment-refund-consumer:
+    environment: *payment-db
+  saga-orchestrator-api:
+    environment: &saga-db
+      SAGA_DB_USER: alibozar_saga_app
+      SAGA_DB_PASSWORD: ${DB_PASSWORD_SAGA:?Set DB_PASSWORD_SAGA}
+  saga-event-consumer:
+    environment: *saga-db
+  saga-outbox-publisher:
+    environment: *saga-db
+  saga-recovery-worker:
+    environment: *saga-db
+  fulfillment-api:
+    environment: &fulfillment-db
+      FULFILLMENT_DB_USER: alibozar_fulfillment_app
+      FULFILLMENT_DB_PASSWORD: ${DB_PASSWORD_FULFILLMENT:?Set DB_PASSWORD_FULFILLMENT}
+  fulfillment-outbox-publisher:
+    environment: *fulfillment-db
+  fulfillment-order-ready-consumer:
+    environment: *fulfillment-db
+  pricing-api:
+    environment:
+      PRICING_DB_USER: alibozar_pricing_app
+      PRICING_DB_PASSWORD: ${DB_PASSWORD_PRICING:?Set DB_PASSWORD_PRICING}
+  catalog-api:
+    environment: &catalog-db
+      CATALOG_DB_USER: alibozar_catalog_app
+      CATALOG_DB_PASSWORD: ${DB_PASSWORD_CATALOG:?Set DB_PASSWORD_CATALOG}
+  catalog-outbox-publisher:
+    environment: *catalog-db
+  cart-api:
+    environment:
+      CART_DB_USER: alibozar_cart_app
+      CART_DB_PASSWORD: ${DB_PASSWORD_CART:?Set DB_PASSWORD_CART}
+  checkout-api:
+    environment:
+      CHECKOUT_DB_USER: alibozar_checkout_app
+      CHECKOUT_DB_PASSWORD: ${DB_PASSWORD_CHECKOUT:?Set DB_PASSWORD_CHECKOUT}

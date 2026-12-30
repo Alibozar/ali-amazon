@@ -1,0 +1,118 @@
+services:
+  rabbitmq:
+    volumes:
+      - ./monitoring/rabbitmq/rabbitmq-mtls.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/rabbitmq:/run/alibozar-mtls/rabbitmq:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+    expose:
+      - "5671"
+  order-api:
+    environment:
+      ORDER_RABBITMQ_TLS_ENABLED: "true"
+      ORDER_RABBITMQ_TLS_PORT: "5671"
+      ORDER_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      ORDER_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      ORDER_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/order-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  order-outbox-publisher:
+    environment:
+      ORDER_RABBITMQ_TLS_ENABLED: "true"
+      ORDER_RABBITMQ_TLS_PORT: "5671"
+      ORDER_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      ORDER_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      ORDER_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/order-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  order-lifecycle-consumer:
+    environment:
+      ORDER_RABBITMQ_TLS_ENABLED: "true"
+      ORDER_RABBITMQ_TLS_PORT: "5671"
+      ORDER_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      ORDER_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      ORDER_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/order-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  payment-api:
+    environment:
+      PAYMENT_RABBITMQ_TLS_ENABLED: "true"
+      PAYMENT_RABBITMQ_TLS_PORT: "5671"
+      PAYMENT_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      PAYMENT_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      PAYMENT_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/payment-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  payment-outbox-publisher:
+    environment:
+      PAYMENT_RABBITMQ_TLS_ENABLED: "true"
+      PAYMENT_RABBITMQ_TLS_PORT: "5671"
+      PAYMENT_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      PAYMENT_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      PAYMENT_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/payment-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  payment-refund-consumer:
+    environment:
+      PAYMENT_RABBITMQ_TLS_ENABLED: "true"
+      PAYMENT_RABBITMQ_TLS_PORT: "5671"
+      PAYMENT_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      PAYMENT_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      PAYMENT_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/payment-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  saga-orchestrator-api:
+    environment:
+      SAGA_RABBITMQ_TLS_ENABLED: "true"
+      SAGA_RABBITMQ_TLS_PORT: "5671"
+      SAGA_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      SAGA_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      SAGA_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/saga-orchestrator-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  saga-event-consumer:
+    environment:
+      SAGA_RABBITMQ_TLS_ENABLED: "true"
+      SAGA_RABBITMQ_TLS_PORT: "5671"
+      SAGA_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      SAGA_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      SAGA_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/saga-orchestrator-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  saga-outbox-publisher:
+    environment:
+      SAGA_RABBITMQ_TLS_ENABLED: "true"
+      SAGA_RABBITMQ_TLS_PORT: "5671"
+      SAGA_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      SAGA_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      SAGA_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/saga-orchestrator-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  fulfillment-api:
+    environment:
+      FULFILLMENT_RABBITMQ_TLS_ENABLED: "true"
+      FULFILLMENT_RABBITMQ_TLS_PORT: "5671"
+      FULFILLMENT_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      FULFILLMENT_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      FULFILLMENT_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/fulfillment-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
+  fulfillment-outbox-publisher:
+    environment:
+      FULFILLMENT_RABBITMQ_TLS_ENABLED: "true"
+      FULFILLMENT_RABBITMQ_TLS_PORT: "5671"
+      FULFILLMENT_RABBITMQ_CA_FILE: /run/alibozar-mtls/ca.crt
+      FULFILLMENT_RABBITMQ_CLIENT_CERT: /run/alibozar-mtls/client/tls.crt
+      FULFILLMENT_RABBITMQ_CLIENT_KEY: /run/alibozar-mtls/client/tls.key
+    volumes:
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/fulfillment-api:/run/alibozar-mtls/client:ro
+      - ${MTLS_PKI_DIR:-./.local-mtls-pki}/ca.crt:/run/alibozar-mtls/ca.crt:ro
