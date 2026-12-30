@@ -29,7 +29,7 @@ final class CheckoutRepository {
       foreach(['recipient_name','phone','region','city','street_address'] as $field)if(trim((string)($shipping[$field]??''))==='')throw new RuntimeException('customer_address_missing_'.$field);
       $subtotal=0.0;$weight=0.0;$lines=[];
       foreach($items as $item){
-        $quote=$this->http->get((getenv('PRICING_SERVICE_URL')?:'http://pricing-api:8092').'/v1/quotes?'.http_build_query(['product_id'=>$item['product_id'],'variant_id'=>$item['variant_id']??null]));
+        $quote=$this->http->get((getenv('PRICING_SERVICE_URL')?:'http://pricing-api:8092').'/v1/quotes?'.http_build_query(['product_id'=>$item['product_id'],'seller_id'=>$item['seller_id'],'variant_id'=>$item['variant_id']??null]));
         $unit=(float)($quote['total_amount']??-1);if(!is_finite($unit)||$unit<0||strtoupper((string)($quote['currency']??''))!=='UZS')throw new RuntimeException('invalid_price_quote');
         $qty=(int)$item['quantity'];if($qty<1||$qty>999)throw new RuntimeException('invalid_cart_quantity');
         $variantId=(int)($item['variant_id']??0);if($variantId<1)throw new RuntimeException('catalog_variant_id_required');
