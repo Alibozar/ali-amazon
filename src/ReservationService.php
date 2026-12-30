@@ -113,7 +113,14 @@ final class ReservationService
             return ['variant_id'=>$variantId,'requested_quantity'=>$quantity,
                 'allocated_quantity'=>$quantity,'allocation_strategy'=>$strategy,'reservations'=>$created];
         } catch(Throwable $e) {
-            foreach($created as $r) { try { $this->release((string)$r['reservation_id']); } catch(Throwable $ignored) {} }
+            $failedReleases=[];
+            foreach($created as $r) {
+                try { $this->release((string)$r['reservation_id']); }
+                catch(Throwable $releaseError) { $failedReleases[]=(string)$r['reservation_id']; }
+            }
+            if($failedReleases) {
+                throw new RuntimeException('multi_warehouse_compensation_failed:'.implode(',',$failedReleases),0,$e);
+            }
             throw $e;
         }
     }
