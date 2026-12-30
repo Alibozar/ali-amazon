@@ -24,7 +24,7 @@ final class Http {
         echo json_encode($r); return;
       }
       if ($method==='GET' && $path==='/v1/quotes') {
-        echo json_encode($this->repo->quote((string)($_GET['product_id']??''),isset($_GET['variant_id'])?(string)$_GET['variant_id']:null,isset($_GET['promo_code'])?(string)$_GET['promo_code']:null)); return;
+        echo json_encode($this->repo->quote((string)($_GET['product_id']??''),(string)($_GET['seller_id']??''),isset($_GET['variant_id'])?(string)$_GET['variant_id']:null,isset($_GET['promo_code'])?(string)$_GET['promo_code']:null)); return;
       }
       http_response_code(404); echo json_encode(['error'=>'route_not_found']);
     } catch (Throwable $e) {
