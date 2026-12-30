@@ -283,7 +283,8 @@ func (g *Gateway) serveHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		if prefix == "/api/v1/checkouts" {
 			req.URL.Path = "/v1/checkouts" + suffix
-			req.Header.Set("X-Buyer-ID", claims.Sub)
+			req.Header.Set("X-Cart-Owner-Type", "USER")
+            req.Header.Set("X-Cart-Owner-Id", claims.Sub)
 		}
 		if prefix == "/api/v1/products" {
 			req.URL.Path = "/v1/products" + suffix
@@ -363,7 +364,7 @@ func (g *Gateway) serveHTTP(w http.ResponseWriter, r *http.Request) {
 func sanitizeUntrustedHeaders(h http.Header) {
 	for _, key := range []string{
 		"X-Authenticated-User", "X-Authenticated-Role", "X-Authenticated-Permissions",
-		"X-Buyer-ID", "X-Real-IP", "X-Forwarded-For", "X-Forwarded-Host",
+		"X-Buyer-ID", "X-Cart-Owner-Type", "X-Cart-Owner-Id", "X-Real-IP", "X-Forwarded-For", "X-Forwarded-Host",
 		"X-Forwarded-Proto", "X-Forwarded-Port", "Forwarded",
 	} {
 		h.Del(key)
