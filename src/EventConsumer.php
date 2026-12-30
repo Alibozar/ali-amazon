@@ -87,8 +87,12 @@ $callback=function(AMQPMessage $msg) use($db,$service): void {
         $db->beginTransaction();
         $q=$db->prepare('SELECT result_event_id FROM wms_command_results WHERE command_event_id=? FOR UPDATE'); $q->execute([$eventId]);
         if(!$q->fetchColumn()) {
-          $resultType=match($type){'wms.reservation.create_requested'=>'wms.reservation.rejected','wms.reservation.commit_requested'=>'wms.reservation.commit_failed',default=>'wms.reservation.release_failed'};
-          $payload=['order_id'=>$order,'reservation_id'=>$data['reservation_id']??null,'reason'=>substr($ex->getMessage(),0,180)];
+          $reason=$ex->getMessage();
+          $compensationFailed=$type==='wms.reservation.create_requested' && str_starts_with($reason,'multi_warehouse_compensation_failed:');
+          $resultType=$compensationFailed?'wms.reservation.compensation_failed':match($type){'wms.reservation.create_requested'=>'wms.reservation.rejected','wms.reservation.commit_requested'=>'wms.reservation.commit_failed',default=>'wms.reservation.release_failed'};
+          $failedIds=[];
+          if($compensationFailed) { $raw=substr($reason,strlen('multi_warehouse_compensation_failed:')); $failedIds=array_values(array_filter(explode(',',$raw))); }
+          $payload=['order_id'=>$order,'reservation_id'=>$data['reservation_id']??null,'reservation_ids'=>$failedIds,'reason'=>substr($reason,0,180)];
           $db->prepare('INSERT INTO event_outbox(event_type,payload,created_at) VALUES(?,?,UTC_TIMESTAMP(6))')->execute([$resultType,json_encode($payload,JSON_THROW_ON_ERROR)]);
           $outId=(int)$db->lastInsertId();
           $db->prepare('INSERT INTO wms_command_results(command_event_id,result_event_id,result_event_type,created_at) VALUES(?,?,?,UTC_TIMESTAMP(6))')->execute([$eventId,$outId,$resultType]);
