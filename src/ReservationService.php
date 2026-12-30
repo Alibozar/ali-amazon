@@ -207,8 +207,12 @@ final class ReservationService
     private function releaseLocked(array $r,string $status): void
     {
         $qty=(int)$r['quantity']; $id=(int)$r['id'];
-        $this->db->prepare('UPDATE inventory_balances SET quantity_reserved=quantity_reserved-? WHERE variant_id=? AND warehouse_id=? AND quantity_reserved>=?')
-            ->execute([$qty,$r['variant_id'],$r['warehouse_id'],$qty]);
+        $q=$this->db->prepare('UPDATE inventory_balances SET quantity_reserved=quantity_reserved-? WHERE variant_id=? AND warehouse_id=? AND quantity_reserved>=?');
+        $q->execute([$qty,$r['variant_id'],$r['warehouse_id'],$qty]);
+        if ($q->rowCount()!==1) {
+            // Keep reservation status and batch allocations unchanged if the balance cannot be released.
+            throw new RuntimeException('inventory_reserved_underflow');
+        }
         $this->restoreAllocations($id);
         $this->db->prepare('UPDATE reservations SET status=?,released_at=UTC_TIMESTAMP() WHERE id=?')->execute([$status,$id]);
         $this->outbox('wms.reservation.'.$status,['reservation_id'=>(string)$id,'variant_id'=>$r['variant_id'],
