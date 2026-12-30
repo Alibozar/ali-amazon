@@ -105,6 +105,31 @@ final class OrderService {
         return ['items'=>$q->fetchAll(),'limit'=>$limit,'offset'=>$offset];
     }
 
+    /** Return only orders owned by the authenticated customer. */
+    public function listForCustomer(string $customerId, array $query=[]): array {
+        if ($customerId === '') throw new RuntimeException('customer_id_required');
+        $limit=max(1,min(100,(int)($query['limit']??50)));
+        $offset=max(0,(int)($query['offset']??0));
+        $status=trim((string)($query['status']??''));
+        $sql='SELECT id,order_number,customer_id,status,currency,subtotal,total,created_at,updated_at FROM orders WHERE customer_id=?';
+        $params=[$customerId];
+        if($status!==''){$sql.=' AND status=?';$params[]=$status;}
+        $sql.=' ORDER BY created_at DESC LIMIT '.$limit.' OFFSET '.$offset;
+        $q=$this->db->prepare($sql);$q->execute($params);
+        return ['items'=>$q->fetchAll(),'limit'=>$limit,'offset'=>$offset];
+    }
+
+    /** Reject cross-customer order reads even when an order ID is known. */
+    public function getForCustomer(string $id, string $customerId): array {
+        if ($customerId === '') throw new RuntimeException('customer_id_required');
+        $q=$this->db->prepare('SELECT customer_id FROM orders WHERE id=?');
+        $q->execute([$id]);
+        $owner=$q->fetchColumn();
+        if ($owner === false) throw new RuntimeException('order_not_found');
+        if (!hash_equals((string)$owner,$customerId)) throw new RuntimeException('order_not_found');
+        return $this->get($id);
+    }
+
     public function get(string $id): array {
         $q=$this->db->prepare('SELECT * FROM orders WHERE id=?'); $q->execute([$id]); $order=$q->fetch();
         if(!$order) throw new RuntimeException('order_not_found');
