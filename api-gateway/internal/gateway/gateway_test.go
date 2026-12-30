@@ -340,3 +340,11 @@ func TestMTLSFrontendURLMapsAPIServiceToPrivateTLSFrontend(t *testing.T) {
 		if got != tc.want { t.Fatalf("mTLS URL = %q, want %q", got, tc.want) }
 	}
 }
+
+func TestSanitizeUntrustedCartOwnerHeaders(t *testing.T) {
+ h:=http.Header{}
+ h.Set("X-Cart-Owner-Type","USER")
+ h.Set("X-Cart-Owner-Id","victim-user")
+ sanitizeUntrustedHeaders(h)
+ if h.Get("X-Cart-Owner-Type")!="" || h.Get("X-Cart-Owner-Id")!="" { t.Fatal("untrusted cart owner headers were not removed") }
+}
