@@ -35,7 +35,7 @@ final class Http {
             if (preg_match('#^/v1/reservations/([A-Za-z0-9_-]+)/release$#',$path,$m) && $method==='POST') { echo json_encode($this->reservations->release($m[1])); return; }
             if (preg_match('#^/v1/reservations/([A-Za-z0-9_-]+)/commit$#',$path,$m) && $method==='POST') { echo json_encode($this->reservations->commit($m[1])); return; }
             $this->fail(404,'route_not_found');
-        } catch(Throwable $e) { $status=in_array($e->getMessage(),['insufficient_stock','insufficient_batch_stock','idempotency_key_conflict','reservation_not_active','reservation_expired','batch_stock_conflict'],true)?409:($e->getMessage()==='reservation_not_found'?404:422); $this->fail($status,$e->getMessage()); }
+        } catch(Throwable $e) { $status=in_array($e->getMessage(),['insufficient_stock','insufficient_batch_stock','idempotency_key_conflict','reservation_not_active','reservation_expired','batch_stock_conflict','inventory_reserved_underflow'],true)?409:($e->getMessage()==='reservation_not_found'?404:422); $this->fail($status,$e->getMessage()); }
     }
     private function fail(int $status,string $error): void { http_response_code($status); echo json_encode(['error'=>$error]); }
 }
