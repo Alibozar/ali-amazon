@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Alibozar\Payment;
+namespace Alibozar\\Payment;
 use Throwable;
 final class Http {
     public function __construct(private PaymentService $payments) {}
@@ -16,11 +16,18 @@ final class Http {
                 http_response_code(201); echo json_encode($result); return;
             }
             if($method==='GET' && preg_match('#^/v1/payment-intents/([A-Za-z0-9-]+)$#',$path,$m)) {
-                echo json_encode($this->payments->get($m[1])); return;
+                $userId=trim((string)($_SERVER['HTTP_X_AUTHENTICATED_USER']??''));
+                $role=trim((string)($_SERVER['HTTP_X_AUTHENTICATED_ROLE']??''));
+                if($userId==='' || $role==='') { $this->fail(401,'authenticated_identity_required'); return; }
+                $payment=$this->payments->get($m[1]);
+                if($role!=='admin' && !hash_equals((string)$payment['customer_id'],$userId)) {
+                    $this->fail(404,'payment_not_found'); return;
+                }
+                echo json_encode($payment); return;
             }
             $this->fail(404,'route_not_found');
         } catch(Throwable $e) {
-            $status=$e->getMessage()==='payment_not_found'?404:($e instanceof \PDOException?500:422);
+            $status=$e->getMessage()==='payment_not_found'?404:($e instanceof \\PDOException?500:422);
             $this->fail($status,$e->getMessage());
         }
     }
