@@ -84,7 +84,10 @@ final class SagaOrchestrator {
                         break;
                     case 'payment.failed':
                     case 'payment.cancelled':
-                        if(in_array($s['status'],['COMPLETED','FAILED'],true)) break;
+                        // A failure/cancellation may release inventory only while payment is pending.
+                        // Once success has moved the saga to COMMITTING_INVENTORY, a late failure
+                        // event must not race the inventory commit and release the same reservation.
+                        if($s['status']!=='WAITING_PAYMENT') break;
                         $this->update($sid,'COMPENSATING',['failure_code'=>$type]);
                         $this->step($sid,'payment','FAILED',$eventId,$data);
                         $this->emit($sid,'wms.reservation.release_requested','wms.reservation.release_requested',[
