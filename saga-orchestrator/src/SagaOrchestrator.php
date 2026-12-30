@@ -124,6 +124,15 @@ final class SagaOrchestrator {
                             'order_id'=>$orderId,'reason'=>'PAYMENT_REFUND_FAILED'
                         ]);
                         break;
+                    case 'wms.reservation.compensation_failed':
+                        if(!in_array($s['status'],['WAITING_INVENTORY','COMPENSATING'],true)) break;
+                        $this->update($sid,'MANUAL_REVIEW',['failure_code'=>'INVENTORY_COMPENSATION_FAILED']);
+                        $this->step($sid,'inventory_compensation','FAILED',$eventId,$data);
+                        $this->emit($sid,'order.manual_review_required','order.manual_review_required',[
+                            'order_id'=>$orderId,'reason'=>'INVENTORY_COMPENSATION_FAILED',
+                            'reservation_ids'=>$data['reservation_ids']??[]
+                        ]);
+                        break;
                     case 'wms.reservation.release_failed':
                         if($s['status']!=='COMPENSATING') break;
                         $this->update($sid,'MANUAL_REVIEW',['failure_code'=>'INVENTORY_RELEASE_FAILED']);
