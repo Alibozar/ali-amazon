@@ -40,8 +40,10 @@ final class PricingRepository {
     $q = $this->db->prepare("SELECT id,product_id,variant_id,seller_id,currency,amount,compare_at_amount,valid_from,valid_until,version FROM product_prices WHERE product_id=? AND is_active=1 AND (valid_from IS NULL OR valid_from<=NOW()) AND (valid_until IS NULL OR valid_until>NOW()) AND ((variant_id IS NULL AND ? IS NULL) OR variant_id=?) ORDER BY variant_id IS NOT NULL DESC, valid_from DESC, id DESC LIMIT 1");
     $q->execute([$productId,$variantId,$variantId]); $r=$q->fetch(); return $r ?: null;
   }
-  public function quote(string $productId, ?string $variantId, ?string $code): array {
-    $price=$this->getPrice($productId,$variantId);
+  public function quote(string $productId, string $sellerId, ?string $variantId, ?string $code): array {
+    if($sellerId==='') throw new RuntimeException('seller_id_required');
+    $q=$this->db->prepare("SELECT id,product_id,variant_id,seller_id,currency,amount,compare_at_amount,valid_from,valid_until,version FROM product_prices WHERE product_id=? AND seller_id=? AND is_active=1 AND (valid_from IS NULL OR valid_from<=NOW()) AND (valid_until IS NULL OR valid_until>NOW()) AND ((variant_id IS NULL AND ? IS NULL) OR variant_id=?) ORDER BY variant_id IS NOT NULL DESC, valid_from DESC, id DESC LIMIT 1");
+    $q->execute([$productId,$sellerId,$variantId,$variantId]); $price=$q->fetch() ?: null;
     if (!$price) throw new RuntimeException('active_price_not_found');
     $subtotal=(float)$price['amount']; $discount=0.0; $promo=null;
     if ($code) {
