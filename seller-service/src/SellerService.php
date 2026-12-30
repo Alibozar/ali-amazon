@@ -64,10 +64,22 @@ final class SellerService {
    $q=$this->db->prepare("SELECT user_id,status FROM seller_applications WHERE id=? FOR UPDATE");$q->execute([$id]);$a=$q->fetch();
    if(!$a)throw new RuntimeException('application_not_found',404);
    if($a['status']==='approved' && $action==='approve')throw new DomainException('application_already_approved');
+   if($action==='approve'){
+    // Do not approve an application unless its Identity account exists and is active.
+    $identity=$this->identityDb->prepare("SELECT status,role FROM users WHERE id=? LIMIT 1");
+    $identity->execute([(int)$a['user_id']]);$user=$identity->fetch();
+    if(!$user || ($user['status']??'')!=='active')throw new DomainException('seller_identity_user_not_active');
+    if(($user['role']??'')!=='seller'){
+     $promote=$this->identityDb->prepare("UPDATE users SET role='seller' WHERE id=? AND status='active'");
+     $promote->execute([(int)$a['user_id']]);
+     if($promote->rowCount()!==1)throw new RuntimeException('seller_identity_role_sync_failed');
+    }
+   }
+   if($action==='suspend'||$action==='reject'){
+    $demote=$this->identityDb->prepare("UPDATE users SET role='buyer' WHERE id=? AND role='seller'");
+    $demote->execute([(int)$a['user_id']]);
+   }
    $this->db->prepare("UPDATE seller_applications SET status=?,review_note=?,reviewed_at=UTC_TIMESTAMP(),reviewed_by=? WHERE id=?")->execute([$status,$note?:null,(int)$admin['sub'],$id]);
-   if($action==='approve')$this->identityDb->prepare("UPDATE users SET role='seller' WHERE id=? AND status='active'")->execute([(int)$a['user_id']]);
-   if($action==='suspend')$this->identityDb->prepare("UPDATE users SET role='buyer' WHERE id=? AND role='seller'")->execute([(int)$a['user_id']]);
-   if($action==='reject')$this->identityDb->prepare("UPDATE users SET role='buyer' WHERE id=? AND role='seller'")->execute([(int)$a['user_id']]);
    $this->db->commit();return ['application_id'=>$id,'status'=>$status,'reviewed_by'=>(int)$admin['sub']];
   }catch(Throwable $e){if($this->db->inTransaction())$this->db->rollBack();throw $e;}
  }
